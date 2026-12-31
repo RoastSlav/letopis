@@ -1,0 +1,9 @@
+# What the image build does not need (keeps the context small and secrets out).
+.git
+target
+data
+letopis.toml
+.env
+deploy
+browser/node_modules/
+browser/test-results/

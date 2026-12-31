@@ -1,0 +1,542 @@
+table {
+  display: table;
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0;
+  background: var(--surface);
+  font-variant-numeric: tabular-nums;
+}
+/* The one place whose text may be a long unbroken word: the
+   collector card's name. The tables carry their own wrapping now — the list
+   component's Title and Text roles break long words by their role. */
+.wrap-long {
+  overflow-wrap: anywhere;
+  min-width: 8rem;
+}
+/* The item page's field list (browser check): a two-column
+   grid — label, value — instead of the default `dl`'s alternating lines and
+   indent; long values wrap inside the column. */
+dl.fields {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--s1) var(--s5);
+}
+dl.fields dt {
+  font-weight: 600;
+}
+dl.fields dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+/* The standing pages: the muted page line — the updated line
+   under the question and the version at the page's end — and the history
+   page's records. The section blocks are paragraphs now, so the old
+   `ul.blocks` indent is gone. */
+.page-line {
+  color: var(--muted);
+}
+.flagged {
+  color: var(--bad);
+  font-weight: 600;
+}
+/* The failed count in a table: the bad colour and weight; the column
+   header says what the number is, so no word rides beside it. */
+.is-bad {
+  color: var(--bad);
+  font-weight: 600;
+}
+.tag {
+  border: 1px solid var(--line);
+  border-radius: var(--r1);
+  padding: 0 var(--s1);
+  font-size: var(--t-xs);
+  color: var(--muted);
+}
+article.record {
+  border-top: 1px solid var(--line);
+  padding: var(--s2) 0;
+}
+article.record h3 {
+  margin: 0 0 var(--s1);
+  font-size: var(--t-md);
+}
+article.record code {
+  overflow-wrap: anywhere;
+}
+/* The one list component: every list on every page renders through
+   `list` — a table on wide screens, stacked rows on a phone; moved
+   the last table over and the old `.table-wrap`, bordered `th, td` and
+   `.nowrap` went with it. Nothing in a list rides a `z-index` of 5 or more:
+   the phone's bars stand there. */
+.list-wrap {
+  margin: var(--s3) 0;
+  /* The list decides by its own width: the wrapper is
+     the container the narrow look queries, not the window. */
+  container-type: inline-size;
+  width: 100%;
+  /* The safety net: a list that cannot fit — a very
+     long word in a topic — scrolls in its own box, never moves the page. */
+  overflow-x: auto;
+}
+table.list {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  /* The card: the radius holds the row backgrounds and
+     the hover sunken, nothing paints outside it. */
+  border-radius: var(--r2);
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+/* Wide (the list's place 52rem and wider — an ordinary six-column row needs
+   801 px): no vertical lines, no outer grid — a line under each row; the
+   header in muted small type; the cells half a step by three quarters. */
+table.list thead th {
+  border: 0;
+  padding: var(--s2) var(--s3);
+  color: var(--muted);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  text-align: left;
+}
+/* The number header stands over its numbers: the role
+   class rides the `th` too, and right beats the left the header stands at. */
+table.list thead th.list-num {
+  text-align: right;
+}
+/* A line under the header row: the header stands apart
+   from the first row. */
+table.list thead tr {
+  border-bottom: 1px solid var(--line);
+}
+table.list tbody td {
+  border: 0;
+  padding: var(--s2) var(--s3);
+  text-align: left;
+}
+table.list tbody tr {
+  border-bottom: 1px solid var(--line);
+}
+/* The hover sunken only where the row has a link. */
+table.list tbody tr:has(a):hover {
+  background: var(--sunken);
+}
+table.list .list-num {
+  text-align: right;
+}
+table.list .list-date {
+  white-space: nowrap;
+}
+/* The row's buttons stand beside each other: one class
+   on the content, not on the cell, so the cell stays a table cell in the
+   wide look. */
+.list-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+/* Words are not cut inside at middle widths: the title
+   keeps a width of its own and a readable minimum, so a column cannot shrink
+   to a few letters; the text cells break a very long word only at their
+   maximum. */
+table.list .list-title {
+  width: 40%;
+  min-width: 12rem;
+  overflow-wrap: anywhere;
+}
+/* The compact variant: the title gives up half its
+   share, so the row's buttons stand beside it and the table does not scroll
+   sideways at 1280 px. `:where` carries no weight, so the rule follows the
+   base rule in source order and the narrow reset — further down the sheet at
+   the same specificity — still gives the title the row's whole width on a
+   phone. */
+:where(.list-compact) table.list .list-title {
+  width: 20%;
+}
+/* The history's "By" cell: "you, on the web"
+   stands on one line, never two — the cell does not wrap. */
+.list-compact table.list td[data-label="By"] {
+  white-space: nowrap;
+}
+/* The always-stacked list (the clients):
+   four fields and no form in any row are never a good table. The wrapper
+   takes the full column like every other list — no width of its own — and
+   the stacked look stands by its own class, the block further down, also at
+   full width. */
+/* The split list: the usage models table — Task and Model
+   share the free width, the number columns take what they need, and "in /
+   out" stays on one line from 52rem up. The narrow rule keeps its own
+   minimum for the title further down; below the narrow limit the numbers
+   wrap like every other list. */
+.list-split table.list .list-title,
+.list-split table.list .list-text {
+  width: auto;
+  max-width: none;
+}
+/* A long model id without a break must not push the table
+   wider than the page — the text cells wrap anywhere. */
+.list-split table.list .list-text {
+  overflow-wrap: anywhere;
+}
+.list-split table.list .list-num {
+  white-space: nowrap;
+}
+@container (max-width: 51.99rem) {
+  .list-split table.list .list-num {
+    white-space: normal;
+  }
+}
+/* The revoked drawer: the closed list of the revoked clients under
+   the live list; the summary reads as a quiet line and the table inside keeps
+   the list's own rules. */
+.revoked {
+  margin: var(--s3) 0;
+}
+.revoked summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+table.list .list-text {
+  /* The maximum is what lets a very long word break:
+     14rem, so a topic cannot push the table out. */
+  max-width: 14rem;
+  overflow-wrap: break-word;
+}
+/* The settings history's diff: the pre wraps inside
+   its cell instead of painting over the Undo button or scrolling the list
+   sideways, and in the wide look this one cell may be wider than the other
+   text cells — its rule stands above `.list-text` on specificity. */
+pre.change-diff {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+table.list td:has(> .change-diff) {
+  max-width: none;
+}
+/* The conflict table's body cells: the body reads as the user
+   wrote it — newlines kept, the line wraps inside the cell instead of running
+   past it. */
+table.list td pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* The scrolling list (the usage models table): a shadow at the cut
+   edge — the covers ride with the content (local), the shadows with the
+   viewport (scroll), so a shadow shows only where content waits. */
+.list-wrap.list-scroll {
+  overflow-x: auto;
+  /* Like the others: the scrolling card keeps the
+     same radius, so its corners do not stand square against the page. */
+  border-radius: var(--r2);
+  background:
+    linear-gradient(to right, var(--surface) 30%, transparent) 0 0 / var(--s5) 100% no-repeat local,
+    linear-gradient(to left, var(--surface) 30%, transparent) 100% 0 / var(--s5) 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--line), transparent) 0 0 / var(--s4) 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--line), transparent) 100% 0 / var(--s4) 100% no-repeat scroll;
+  /* The wrapper holds the surface: the scrolling table is
+     transparent, so the covers and the shadows show. */
+  background-color: var(--surface);
+}
+/* The table's own surface would cover the wrapper's background: the scrolling table is transparent; the child rule beats `table.list`. */
+.list-scroll > table.list {
+  background: transparent;
+}
+/* Narrow (the list's place below 52rem — the container, not the window): the
+   header is hidden to the eye, its own copy of the hidden block's declarations
+   (`.visually-hidden` in base.css stands for the caption and the window
+   queries nothing here). Each row is a flex block with a line between rows,
+   ordered: the Title cell first at the left, may wrap,
+   no label; Status at its right, its word without the label; a forced break
+   (`tr::after`) then the other cells as label-value pieces; Actions last. An
+   empty cell is not shown at all. */
+@container (max-width: 51.99rem) {
+  table.list thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  table.list tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--s3);
+    row-gap: var(--s1);
+    /* Space at the sides: the text keeps off the card's edge. */
+    padding: var(--s2) var(--s3);
+    border-bottom: 0;
+  }
+  /* The forced break: the heading line ends here, the pieces start below. */
+  table.list tbody tr::after {
+    content: "";
+    order: 0;
+    flex-basis: 100%;
+  }
+  table.list tbody tr + tr {
+    border-top: 1px solid var(--line);
+  }
+  table.list tbody td {
+    display: block;
+    order: 1;
+    padding: 0;
+    font-size: var(--t-sm);
+  }
+  /* The label is read once: the phone's screen reader
+     hears the header and the `::before` alike, so the alt-text declaration
+     exposes nothing; the one before it stays as the fallback for a browser
+     that does not know the syntax. */
+  table.list tbody td::before {
+    content: attr(data-label) ": ";
+    content: attr(data-label) ": " / "";
+    color: var(--muted);
+  }
+  /* The pieces below the heading line may take the row's whole width: no maximum, no set width, long words wrap anywhere. */
+  table.list .list-title,
+  table.list .list-text {
+    max-width: none;
+    width: auto;
+    overflow-wrap: anywhere;
+  }
+  table.list .list-title {
+    order: -2;
+    flex: 1 1 0;
+    /* The half: the title takes half the row at the
+       least, so a long state keeps its own line at the right instead of
+       pushing the title off. */
+    min-width: 50%;
+    font-size: var(--t-md);
+    font-weight: 600;
+  }
+  table.list .list-title::before {
+    content: none;
+  }
+  table.list .list-status {
+    order: -1;
+    margin-left: auto;
+    /* A long state ("down (out of quota until 14:00)") stays at the title's
+       right and wraps there; the clients' tag
+       ("Sees sensitive items") wraps anywhere in the narrow cell. */
+    max-width: calc(50% - var(--s3));
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  /* The status word needs no label: "open" at the title's right reads itself. */
+  table.list .list-status::before {
+    content: none;
+  }
+  /* The date cell wraps on the phone: the secrets'
+     cell carries the time and the age together — the cell wraps between them
+     and the `time` inside keeps its own nowrap (base.css). */
+  table.list .list-date {
+    white-space: normal;
+  }
+  /* Numbers stand left with the pieces below the heading line. */
+  table.list .list-num {
+    text-align: left;
+  }
+  table.list .list-actions {
+    order: 2;
+    flex-basis: 100%;
+  }
+  /* The buttons' row needs no label. */
+  table.list .list-actions::before {
+    content: none;
+  }
+  /* The bare column reads without its label on the phone (item
+     2e): the settings index's description stands on its own; the column keeps
+     its head on wide screens. */
+  table.list .list-bare::before {
+    content: none;
+  }
+  table.list tbody td:empty {
+    display: none;
+  }
+}
+/* The stacked list's own look: the same rows as the narrow
+   block above — the wrapper takes the full column now, so the container's
+   width no longer decides — on the class instead, also at full width. The
+   rules carry the wrapper's two classes, so they stand over the wide look's
+   rules; at a narrow width the container block applies the same words and
+   nothing changes twice. */
+.list-wrap.list-stacked table.list thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.list-wrap.list-stacked table.list tbody tr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--s3);
+  row-gap: var(--s1);
+  padding: var(--s2) var(--s3);
+  border-bottom: 0;
+}
+.list-wrap.list-stacked table.list tbody tr::after {
+  content: "";
+  order: 0;
+  flex-basis: 100%;
+}
+.list-wrap.list-stacked table.list tbody tr + tr {
+  border-top: 1px solid var(--line);
+}
+.list-wrap.list-stacked table.list tbody td {
+  display: block;
+  order: 1;
+  padding: 0;
+  font-size: var(--t-sm);
+}
+.list-wrap.list-stacked table.list tbody td::before {
+  content: attr(data-label) ": ";
+  content: attr(data-label) ": " / "";
+  color: var(--muted);
+}
+.list-wrap.list-stacked table.list .list-title,
+.list-wrap.list-stacked table.list .list-text {
+  max-width: none;
+  width: auto;
+  overflow-wrap: anywhere;
+}
+.list-wrap.list-stacked table.list .list-title {
+  order: -2;
+  flex: 1 1 0;
+  min-width: 50%;
+  font-size: var(--t-md);
+  font-weight: 600;
+}
+.list-wrap.list-stacked table.list .list-title::before {
+  content: none;
+}
+.list-wrap.list-stacked table.list .list-status {
+  order: -1;
+  margin-left: auto;
+  max-width: calc(50% - var(--s3));
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.list-wrap.list-stacked table.list .list-status::before {
+  content: none;
+}
+.list-wrap.list-stacked table.list .list-date {
+  white-space: normal;
+}
+.list-wrap.list-stacked table.list .list-num {
+  text-align: left;
+}
+.list-wrap.list-stacked table.list .list-actions {
+  order: 2;
+  flex-basis: 100%;
+}
+.list-wrap.list-stacked table.list .list-actions::before {
+  content: none;
+}
+.list-wrap.list-stacked table.list .list-bare::before {
+  content: none;
+}
+.list-wrap.list-stacked table.list tbody td:empty {
+  display: none;
+}
+/* The shared card list (plugins use it next):
+   one card per entry on the common surface — the border no heavier than
+   `--line`, the radius `--r2`, the padding `--s3` like every other surface —
+   the list takes the full column, one right edge with the
+   tables, forms and headings. A card is a grid: from 40rem up two columns,
+   the head (the name, an `h2` at the small heading's look, and the state,
+   wrapping inside the column) at the left and the actions at the top right,
+   every further line over both columns; below 40rem one column and the
+   actions stand last in the look, where the html keeps them. */
+.cards {
+  list-style: none;
+  margin: var(--s3) 0;
+  padding: 0;
+}
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--s3);
+  row-gap: var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+  padding: var(--s3);
+  background: var(--surface);
+}
+.card + .card {
+  margin-top: var(--s3);
+}
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--s3);
+}
+/* The name keeps the small heading's look over base.css's `h2`, which it beats
+   on specificity. */
+.card-head h2 {
+  margin: 0;
+  font-size: var(--t-md);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.card-state {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  /* Below 40rem the actions stand last in the look; the html keeps them where
+     the card puts them. */
+  order: 1;
+}
+.card-actions form {
+  margin: 0;
+}
+.card-line {
+  grid-column: 1 / -1;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+/* A message inside a card keeps its own margin out of the grid's gap:
+this rule beats the message's own margin on specificity, and
+   the message stands over both columns like every other line. */
+.card > .msg {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+/* From 40rem up the card is two columns: the head keeps the
+   flexible one and wraps inside it, so a long state never pushes the actions
+   off the name line; the actions stand at the top right, every further line
+   over both columns. Head and actions align on one baseline,
+   so the name, the state and the button text share one line. */
+@media (min-width: 40rem) {
+  .card {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .card-head {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: baseline;
+  }
+  .card-actions {
+    grid-column: 2;
+    grid-row: 1;
+    order: 0;
+    align-self: baseline;
+  }
+}

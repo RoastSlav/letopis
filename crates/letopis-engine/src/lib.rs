@@ -1,0 +1,57 @@
+//! Letopis application services (ARCHITECTURE.md §2): intake, enrichment, the quick
+//! pass, the check step, answers, preferences and vocabulary, undo, ranking, review, tidy
+//! and the nightly dreaming run. Reaches the world only through `letopis_core::ports`
+//! (rule R2).
+
+pub mod anchors;
+pub mod answer;
+pub mod answer_port;
+pub mod api_collect;
+pub mod api_collect_settings;
+pub mod api_reads;
+pub mod api_session;
+pub mod api_voice;
+pub mod api_writes;
+pub mod apply_plan;
+pub mod attention;
+pub mod budget;
+pub mod check;
+pub mod commands;
+pub mod context;
+pub mod deps;
+pub mod describe_images;
+pub mod dream;
+pub mod embed;
+pub mod enrich;
+pub mod error;
+pub mod eval;
+pub mod filing;
+pub mod focus;
+pub mod golden;
+pub mod home;
+pub mod intake;
+pub mod item_edit;
+pub mod item_line;
+pub mod layout;
+pub mod links;
+pub mod mentions;
+pub mod morning;
+pub mod nudge;
+pub mod process;
+pub mod prompt;
+pub mod proposals;
+pub mod quick_pass;
+pub mod recall;
+pub mod receipt;
+pub(crate) mod reply_json;
+pub mod review;
+pub mod status;
+pub mod suspects;
+pub(crate) mod text;
+pub mod tidy;
+pub mod tools;
+pub mod undo;
+pub mod vault_export;
+pub mod waits;
+pub mod wordfix;
+pub mod worker;

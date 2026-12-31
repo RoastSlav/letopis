@@ -1,0 +1,33 @@
+[package]
+name = "letopis-engine"
+description = "Letopis application services: intake, filing, checking, answers, ranking, review, tidy."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+letopis-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+async-trait = { workspace = true }
+jiff = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+# The voice key's kv entry holds the audio's sha256.
+sha2 = { workspace = true }
+hex = { workspace = true }
+# ModelCall carries a `uuid::Uuid` row id: the web_search tool records
+# every search like a model call.
+uuid = { workspace = true }
+
+[dev-dependencies]
+letopis-testkit = { workspace = true }
+insta = { workspace = true }
+# test-util gives `tokio::time::pause()` / `start_paused` for timer tests.
+tokio = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true

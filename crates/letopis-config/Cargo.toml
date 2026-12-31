@@ -1,0 +1,28 @@
+[package]
+name = "letopis-config"
+description = "Letopis configuration: TOML, environment overrides, secret references, validation."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+toml = { workspace = true }
+thiserror = { workspace = true }
+secrecy = { workspace = true }
+jiff = { workspace = true }
+# The deprecated [schedule] tidy fallback warns once at load.
+tracing = { workspace = true }
+# The `local = true` host check reads the base URL's host.
+url = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+pretty_assertions = { workspace = true }
+# Capturing the deprecation warning in tests.
+tracing-subscriber = { workspace = true }
+
+[lints]
+workspace = true

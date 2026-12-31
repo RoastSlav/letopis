@@ -1,0 +1,14 @@
+# Obsidian vault config
+
+# Rust
+/target/
+
+# Local config and data
+/letopis.toml
+/letopis/
+/data/
+.env
+
+# The browser tests: dependencies and test output are never kept
+browser/node_modules/
+browser/test-results/

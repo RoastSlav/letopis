@@ -1,0 +1,21 @@
+[package]
+name = "letopis-memory"
+description = "The in-memory store: every store port behind one mutex — the golden-set runner's scratch store and the store contract's reference implementation."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+letopis-core = { workspace = true }
+async-trait = { workspace = true }
+jiff = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true }
+
+[lints]
+workspace = true

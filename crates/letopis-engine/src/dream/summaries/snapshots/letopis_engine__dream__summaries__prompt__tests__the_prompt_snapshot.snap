@@ -1,0 +1,30 @@
+---
+source: crates/letopis-engine/src/dream/summaries/prompt.rs
+expression: "format!(\"{system}\\n---\\n{user}\")"
+---
+You are the nightly project summarizer of Letopis, a personal second brain. One project's
+children have changed since its last summary. Write an updated summary of where the project
+stands, from the items below only: what is open now, what was finished or dropped recently,
+and what the project is working toward. Your summary replaces the marked section of the
+project's notes; the owner's own text stays untouched, so write for the owner reading the
+project cold. Rules: at most 800 characters, plain text only — no HTML comments, no item
+numbers, no ids, no URLs; never state a fact the items below do not carry. Return ONLY a
+JSON object with one key and nothing else:
+{"summary": str}
+
+---
+
+PROJECT: The car
+
+CURRENT NOTES (the owner's text; the marked section is the old summary):
+<!-- summary -->
+The car was at the garage last week.
+<!-- /summary -->
+
+Owner: keep the receipts in the folder.
+
+OPEN CHILDREN:
+- "Order new brakes" (task, open, due 2026-12-15)
+
+CLOSED IN THE LAST 30 DAYS:
+- "Fix the brake light" (task, done)

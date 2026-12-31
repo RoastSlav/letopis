@@ -1,0 +1,9 @@
+[Unit]
+Description=Run the Letopis sync when a Hermes profile is added or removed
+
+[Path]
+PathChanged=%h/.hermes/profiles
+Unit=letopis-hermes-sync.service
+
+[Install]
+WantedBy=default.target

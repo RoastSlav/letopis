@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    services:
+      db:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: letopis
+          POSTGRES_PASSWORD: letopis
+          POSTGRES_DB: letopis
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U letopis -d letopis"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      LETOPIS_TEST_DATABASE_URL: postgres://letopis:letopis@127.0.0.1:55432/letopis
+      LETOPIS_BROWSER_TESTS: "1"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+    steps:
+      - uses: actions/checkout@v7
+      - name: System packages
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Rust toolchain (from rust-toolchain.toml)
+        run: rustup show
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: browser/package-lock.json
+      - name: Browser test packages
+        working-directory: browser
+        run: npm ci && npx playwright install --with-deps chromium firefox
+      - name: All gates
+        run: cargo xtask ci

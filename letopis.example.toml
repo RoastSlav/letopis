@@ -1,0 +1,176 @@
+# Letopis configuration. Copy to letopis.toml and adjust.
+#
+# Secrets are never written here directly: use "env:NAME" (read from an environment variable)
+# or "file:/path" (read from a file, trailing newline trimmed).
+# A scalar already set here or in the stored settings can be overridden from the
+# environment as LETOPIS_<SECTION>_<KEY> (a key that is not there is ignored), for example
+# LETOPIS_DISCORD_OWNER_ID=123 or LETOPIS_SCHEDULE_MORNING=09:00. The nested sections
+# (reasoning, providers, roles), plugins and collector are not overridden this way.
+
+[general]
+time_zone = "Europe/Berlin"
+data_dir = "/data"                    # files (audio, images) live in <data_dir>/files
+
+[database]
+url = "env:LETOPIS_DATABASE_URL"
+
+# Optional: the master key that unlocks the secrets stored in the database. Bootstrap key:
+# it stays in this file (a file: or env: reference, never secret:).
+# [secrets]
+# master_key = "file:/run/secrets/letopis_master_key"
+
+[discord]
+token = "env:DISCORD_BOT_TOKEN"
+owner_id = 0                          # your Discord user id: Developer Mode on (Settings → Advanced), right-click your name → Copy User ID
+
+# Where messages nobody asked for go (the morning message, cards, warnings): platforms in the
+# order they are tried; the first that takes the message wins. Default: ["discord"].
+# [channels]
+# home = ["discord"]
+
+# Phone pushes are optional.
+# To turn them on: uncomment this section and set LETOPIS_NTFY_TOPIC.
+# [ntfy]
+# url = "https://ntfy.sh"
+# topic = "env:LETOPIS_NTFY_TOPIC" # a secret: anyone with the topic can read it
+# # token = "env:LETOPIS_NTFY_TOKEN"
+
+[vault]
+dir = "/data/vault"
+
+[speech]                              # OpenAI-compatible /audio/transcriptions endpoint
+url = "http://192.168.1.10:8050/v3/audio/transcriptions"
+model = "whisper-large-v3-turbo"
+# api_key = "env:LETOPIS_STT_KEY"
+
+[embeddings]                          # OpenAI-compatible /embeddings endpoint (optional)
+base_url = "http://192.168.1.10:8081/v1"
+model = "embeddinggemma-300m"
+# api_key = "env:LETOPIS_EMBED_KEY"
+
+# Model providers. kind = "openai" (any OpenAI-compatible HTTP API) or "codex" (the Codex CLI
+# on a subscription). The default setup runs Codex alone: every
+# role below lists only codex, which is vision-capable and so covers the vision role too.
+# `local = true` marks a free provider on a private host.
+# `trusted = true` lets it receive sensitive personal data (health, money, identity); it
+# defaults to `local` for openai and to false for codex. Change it with `letopis trust <name>`
+# (asks for --yes) or `/trust` in Discord, never with `settings set`.
+# A new provider with `local = true` is trusted by default, so its host must really be
+# your own machine.
+#
+# To add a local OpenAI-compatible model as a fallback: uncomment the block below, then
+# list "qwen" after "codex" in the roles you want it for; it is tried after codex.
+# [providers.qwen]
+# kind = "openai"
+# base_url = "http://192.168.1.10:8080/v1"
+# api_key = "file:/run/secrets/llm-key"
+# model = "qwen4-35b-a3b"
+# local = true # free, private host; also trusted unless trusted = false
+# reasoning = "qwen" # how to switch reasoning: "qwen", "openrouter" or "none"
+# vision = true
+# timeout_secs = 180
+
+[providers.codex]
+kind = "codex"
+binary = "codex"
+model = "gpt-6-luna"
+timeout_secs = 180
+
+# Which providers each role tries, in order. Codex alone by default; a
+# fallback provider goes after "codex" in each list.
+[roles]
+quick_pass = ["codex"]
+check = ["codex"]
+chat = ["codex"]
+vision = ["codex"]
+tidy = ["codex"]
+# The Dreaming sample grader: a stronger cloud model grades a
+# sample of 5 Normal outputs a night. Off by default: point it at a model
+# stronger than tidy's — with Codex alone it would grade its own work. Uncomment
+# and name that provider; left out, the grader module is skipped with a reason.
+# No local fallback is needed.
+# grader = ["codex"]
+# The reranker: an OpenAI-compatible /rerank or cross-encoder endpoint
+# that reranks search hits before answers and filing. Off by default: left out, the
+# search order stands and no boosts are applied. Point it at a local endpoint for
+# Sensitive safety (a cloud reranker never sees sensitive data — the router refuses).
+# rerank = ["qwen"]
+
+# Reasoning budgets for roles that use reasoning (one attempt, then the plain fallback).
+[reasoning.check]
+max_output_tokens = 6000
+timeout_secs = 300
+
+[schedule]
+morning = "08:30"                     # the morning message, local time
+morning_on_first_message = true       # or with the reply to the first message of the day
+evening_review = "19:00"
+
+# The nightly dreaming run: one job inside the quiet window. It checks
+# a free wake gate (no model call) and skips quiet nights; then its modules run in order.
+[dreaming]
+quiet_start = "01:00"                 # the quiet window begins, local time
+quiet_end = "06:00"                   # and ends; no module starts after it
+enabled = true
+max_model_calls = 20                  # model calls per run
+max_minutes = 60                      # minutes per run
+
+# Pricing: every model call is priced, fail-closed — a call nothing can
+# price is recorded as unpriced, never silently free. The public LiteLLM price list is
+# downloaded daily (opt-out); manual prices cover models it misses.
+[pricing]
+litellm = true                        # false to stop the daily download
+# litellm_url = "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json"
+
+[pricing.manual]                      # optional, keyed "<provider>/<model>", USD per million tokens
+# "openrouter/some-model" = { input_per_mtok = 2.5, output_per_mtok = 10.0 }
+
+# Budget: the soft monthly number for the report and the warning.
+# No hard cap by default: cloud calls are priced and logged, and a
+# warning goes out at 80% of the number — once a month, to the chat and as a push.
+# The hard cap is opt-in: with it, cloud calls are refused once the month is over the
+# cap (a local model in the role's chain still answers), background roles (tidy)
+# earlier at the number minus the background reserve, and a month with unpriced cloud
+# calls refuses cloud calls until it can be measured again.
+[budget]
+monthly_usd = 20.0                    # the soft monthly number, USD
+hard_cap = false                      # true to refuse cloud calls over the cap
+background_reserve = 0.2              # share kept for interactive work: tidy stops at monthly × (1 − reserve)
+
+# The HTTP API: clients such as Hermes call it with a bearer token. No section, no
+# server. The compose file publishes the port on 127.0.0.1 only.
+# [api]
+# listen = "0.0.0.0:8790" # inside the container; the compose mapping keeps it on 127.0.0.1
+# recall_floor = 0.55 # lowest cosine similarity an item needs to be recalled unasked (0.0-1.0)
+# session_idle_minutes = 15 # quiet minutes before an assistant session's messages are filed (1-720)
+# allowed_hosts = ["letopis.example.com"] # Host names the MCP endpoint /mcp accepts; default: localhost, 127.0.0.1,::1
+
+# Plugins: separate programs the hub runs, one folder each under dir with a plugin.toml.
+# A plugin runs only when enabled here AND approved (by the hash of its program). No dir, no plugins.
+# [plugins]
+# dir = "/data/plugins" # a bootstrap key: set it in this file, not in the settings
+# [plugins.echo]
+# enabled = true
+# config = { greeting = "hello" } # handed to the plugin as JSON
+
+# The answer step: the token budget the answer context fills items to,
+# sized for the answer model. Items go in rank order until the budget is full.
+[answer]
+context_tokens = 4096
+
+# Web search: the answer's `web_search` tool, on by default when a
+# backend is configured. Two kinds:
+#  - "provider": the Codex CLI's built-in web search run with
+#    `web_search = "live"`;
+#  - "api": a search API — Brave Search (`api = "brave"`, needs `api_key`) or a
+#    SearXNG instance (`api = "searxng"`, needs `base_url`).
+# Without a backend the answer says plainly that it can't search and offers a task.
+# [search]
+# backend = "provider" # or "api"
+# binary = "codex" # provider backend: the codex binary
+# model = "..." # provider backend: the model id, when named
+# timeout_secs = 60 # provider backend: per-invocation timeout
+# api = "brave" # api backend: "brave" or "searxng"
+# base_url = "http://localhost:8888" # api backend: the SearXNG instance URL (required
+#                                 # for searxng) or a Brave endpoint override
+# api_key = "env:BRAVE_API_KEY" # api backend: the Brave key (required for brave)

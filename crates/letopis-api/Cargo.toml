@@ -1,0 +1,36 @@
+[package]
+name = "letopis-api"
+description = "Letopis HTTP API: the server shell with bearer auth and the call log."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+letopis-core = { workspace = true }
+letopis-engine = { workspace = true }
+axum = { workspace = true }
+jiff = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+http-body-util = { workspace = true }
+tracing = { workspace = true }
+rmcp = { workspace = true }
+rmcp-macros = { workspace = true }
+tokio-util = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+letopis-testkit = { workspace = true }
+async-trait = { workspace = true }
+tower = { workspace = true }
+http-body = { workspace = true }
+reqwest = { workspace = true }
+letopis-llm = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+[lints]
+workspace = true

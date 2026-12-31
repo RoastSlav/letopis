@@ -1,0 +1,125 @@
+/* The collector settings page: one card per computer on
+   the shared `.card` surface (lists.css) — the head with the name and the sum,
+   the form as a `card-line` under it. In each field the mode select and its
+   value stand on one row — stacked on a narrow screen. The fields set here and
+   every field with an error, a stored-now note or an ignored value stand open;
+   the rest sit in the card's closed "Not set here" part, a `details.system`
+   with its heading in the summary. A value whose field is on the computer's own
+   file looks disabled in both colour schemes. */
+/* The box, the padding and the gap come from the shared `.card` (lists.css). */
+.collector-set {
+  border: 0;
+  margin: var(--s3) 0 0;
+  padding: 0;
+  /* No minimum of its own: the fieldset default `min-width:
+     min-content` let the row's select push the card wider than the screen. */
+  min-width: 0;
+}
+.collector-set legend {
+  font-weight: 600;
+  padding: 0;
+}
+.collector-field {
+  margin: var(--s3) 0;
+}
+.collector-field > label {
+  display: block;
+  margin-bottom: var(--s1);
+}
+.collector-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  align-items: start;
+}
+/* Yes/no, choices and numbers stand at their natural width, at most 16rem — never the page's full width, on a phone alike — and the cap never
+   reaches past the row at doubled text; the select may shrink
+   beside the row, `flex: 0 0 auto` never letting it. */
+.collector-row select {
+  flex: 0 1 auto;
+  width: auto;
+  max-width: min(16rem, 100%);
+  margin-top: 0;
+}
+/* The value's wrapper: hidden while the field is on the
+   computer's own file, so a page of nothing set here is nine lines. */
+.collector-row [data-value] {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+/* The list's box: four lines at least and growing with its content
+   where the browser has `field-sizing`; `rows="4"` stays for the others. The
+   number's box is 8rem wide. */
+.collector-row [data-value] textarea {
+  width: 100%;
+  margin-top: 0;
+  field-sizing: content;
+  min-height: 4lh;
+}
+.collector-row [data-value] input[type="number"] {
+  width: 8rem;
+  margin-top: 0;
+}
+/* The hint line of every field: outside the wrapper the script hides,
+   under the row, in the small muted style of the key names. */
+.collector-field > .hint {
+  margin: var(--s1) 0 0;
+  font-size: var(--t-xs);
+  color: var(--muted);
+}
+/* The closed "Not set here" part: a `details.system` whose summary
+   carries a real heading, scaled to the card — the heading look of the card's
+   own name, not the page's big "System" heading. The summary keeps the 44 px
+   tap box at every text size: a rem height doubled with the
+   text and left a ~40 px blank strip under a card that ends with the closed
+   part, where a Save button would stand. */
+.collector-card details.system {
+  margin: var(--s3) 0 0;
+}
+.collector-card details.system summary {
+  font-size: var(--t-md);
+  font-weight: 600;
+  margin: 0;
+  min-height: 44px;
+  padding-block: max(0px, (44px - 1lh) / 2);
+}
+.collector-card details.system summary h3 {
+  display: inline;
+  margin: 0;
+  font-size: inherit;
+}
+.collector-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  align-items: center;
+  margin-top: var(--s3);
+}
+.collector-actions .hint {
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .collector-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  /* In a column layout flex-basis becomes the height:
+     every child takes its own height and the full width, so no box is a square
+     and no text area is as tall as the screen. The value's wrapper needs the
+     rule of its own: `.collector-row [data-value]` ties its specificity and
+     comes first. */
+  .collector-row > *,
+  .collector-row > [data-value] {
+    flex: none;
+    width: 100%;
+  }
+  .collector-row select {
+    min-height: 44px;
+  }
+  /* Save and "Remove these settings" both stand at least 44 px high: the card's own selectors beat the
+     button component's. */
+  .collector-card .collector-actions button,
+  .collector-card .collector-remove button {
+    min-height: 44px;
+  }
+}

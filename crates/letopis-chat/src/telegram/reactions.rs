@@ -1,0 +1,93 @@
+//! Which emoji Telegram lets a bot react with. The set is the Bot API's list of free
+//! reactions; the engine's ✅ and ⚠️ map to the closest ones.
+
+/// The Bot API's allowed reaction emoji (no variation selectors).
+const ALLOWED: &[&str] = &[
+    "👍",
+    "👎",
+    "❤",
+    "🔥",
+    "🥰",
+    "👏",
+    "😁",
+    "🤔",
+    "🤯",
+    "😱",
+    "🤬",
+    "😢",
+    "🎉",
+    "🤩",
+    "🤮",
+    "💩",
+    "🙏",
+    "👌",
+    "🕊",
+    "🤡",
+    "🥱",
+    "🥴",
+    "😍",
+    "🐳",
+    "❤\u{200d}🔥",
+    "🌚",
+    "🌭",
+    "💯",
+    "🤣",
+    "⚡",
+    "🍌",
+    "🏆",
+    "💔",
+    "🤨",
+    "😐",
+    "🍓",
+    "🍾",
+    "💋",
+    "🖕",
+    "😈",
+    "😴",
+    "😭",
+    "🤓",
+    "👻",
+    "👨\u{200d}💻",
+    "👀",
+    "🎃",
+    "🙈",
+    "😇",
+    "😨",
+    "🤝",
+    "✍",
+    "🤗",
+    "🫡",
+    "🎅",
+    "🎄",
+    "☃",
+    "💅",
+    "🤪",
+    "🗿",
+    "🆒",
+    "💘",
+    "🙉",
+    "🦄",
+    "😘",
+    "💊",
+    "🙊",
+    "😎",
+    "👾",
+    "🤷\u{200d}♂",
+    "🤷",
+    "🤷\u{200d}♀",
+    "😡",
+];
+
+/// The variation selector some clients append to a symbol.
+const VARIATION_SELECTOR: char = '\u{fe0f}';
+
+/// The emoji to send for `emoji`, or `None` when Telegram has no such reaction.
+pub fn allowed(emoji: &str) -> Option<&'static str> {
+    let bare: String = emoji.chars().filter(|c| *c != VARIATION_SELECTOR).collect();
+    let bare = match bare.as_str() {
+        "✅" => "👌",
+        "⚠" => "😢",
+        other => other,
+    };
+    ALLOWED.iter().copied().find(|a| *a == bare)
+}

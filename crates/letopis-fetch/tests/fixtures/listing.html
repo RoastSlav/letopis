@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mouse Listings</title>
+  <script type="application/ld+json">{ this is broken JSON and must be skipped </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Graph Product",
+        "description": "Found inside the graph.",
+        "brand": "GraphBrand",
+        "offers": { "@type": "Offer", "price": 42.5, "priceCurrency": "EUR" }
+      },
+      { "@type": "ItemList", "name": "Ignored type" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <h1>Mouse Listings</h1>
+  <ul>
+    <li><span itemprop="price" content="12.99">12.99</span> BGN — cheap mouse</li>
+  </ul>
+</body>
+</html>

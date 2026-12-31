@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the Letopis sync now and then, in case a profile was missed
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=15min
+Unit=letopis-hermes-sync.service
+
+[Install]
+WantedBy=timers.target

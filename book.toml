@@ -1,0 +1,14 @@
+[book]
+title = "Letopis"
+description = "User guide for Letopis, a self-hosted personal assistant and second brain"
+authors = ["The Letopis authors"]
+language = "en"
+src = "docs"
+
+[build]
+build-dir = "target/book"
+
+[output.html]
+site-url = "/letopis/"
+git-repository-url = "https://github.com/RoastSlav/letopis"
+edit-url-template = "https://github.com/RoastSlav/letopis/edit/master/{path}"

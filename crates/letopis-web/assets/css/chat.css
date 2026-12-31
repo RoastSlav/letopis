@@ -1,0 +1,327 @@
+/* The chat page: a flex column filling the window — the message list
+   scrolls in the middle, the send form stays visible at the bottom. `dvh` keeps
+   the layout right on a phone with the on-screen keyboard. The form is one row
+   at normal text sizes: the text area grows, the attach, mic and Send buttons
+   sit beside it at the text area's single-line height; the form wraps and the
+   buttons move under the box at doubled text; on a phone every
+   control is at least 44 px. */
+body:has(.chat) {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+}
+body:has(.chat) main {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+/* From 60rem up: the chat page a 100dvh grid — the header's row above,
+   the menu and the chat below; the chat takes the rest of the height and the
+   page never scrolls. Below 60rem the flex column above stands. */
+@media (min-width: 60rem) {
+  body:has(.chat) {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100dvh;
+    overflow: hidden;
+  }
+  body:has(.chat) main {
+    min-height: 0;
+  }
+}
+.chat {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: var(--s2);
+}
+#messages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+/* The chat form wraps: the text area's basis is 16 rem, so at
+   doubled text the buttons move under the box when there is no room — the box
+   never takes less than min(100%, 16 rem). At normal text sizes the row stands
+   as usual: the box grows and the buttons sit beside it. */
+.chat-form {
+  display: flex;
+  gap: var(--s2);
+  align-items: stretch;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+}
+.chat-form textarea {
+  flex: 1 1 16rem;
+  min-width: 0;
+  margin-top: 0;
+  resize: none;
+}
+/* The chat's buttons are the one component; the form keeps only the
+   layout: the buttons never grow or shrink beside the textarea. The busy and
+   disabled look is the component's. */
+.chat-form button {
+  flex: 0 0 auto;
+}
+/* The mic button: the pointer never scrolls the page or
+   selects its text mid-press, and it keeps its width while its text changes to
+   the recording's seconds. */
+.chat-form button#mic {
+  touch-action: none;
+  user-select: none;
+  min-width: 9rem;
+  white-space: nowrap;
+  /* The words and the seconds are two spans: flex drops
+     the space between them, so the gap stands here. */
+  gap: var(--s2);
+}
+/* Idle, the seconds span is empty and leaves the flex row:
+   the gap would push the word off centre, so the empty span is out. */
+#rec-seconds:empty {
+  display: none;
+}
+/* The attach button: an icon button named by its `aria-label` — its
+   word stands from 40rem up, and the gap keeps the icon and the word apart.
+   The mic keeps its word at every width, its own rule above. */
+.chat-form button#attach {
+  gap: var(--s2);
+}
+.chat-form .icon-word {
+  display: none;
+}
+@media (min-width: 40rem) {
+  .chat-form .icon-word {
+    display: inline;
+  }
+}
+/* The "New messages" button is the component's; its own
+   rule keeps only its place in the column. The "Show older messages" button stands above the list the same way. */
+.chat-new,
+.chat-older {
+  align-self: center;
+}
+/* The recordings that could not be sent: one row each,
+   its words, "Send again" and "Discard"; a row stands until it goes or is
+   discarded, and no other message removes it. The block is capped at three
+   tenths of the section's `--chat-height` and scrolls, so it never covers the
+   whole talk while the keyboard is open and the status,
+   error and unsent lines never push the list under 80 px; with the keyboard
+   closed the cap is three tenths of 100dvh, the same third of the screen as
+   before. The hidden state is the sheet's one `[hidden]` rule. */
+.chat-unsent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  max-height: calc(var(--chat-height, 100dvh) * 0.3);
+  overflow-y: auto;
+}
+.chat-unsent-row {
+  display: flex;
+  gap: var(--s2);
+  align-items: center;
+  margin: 0;
+  color: var(--bad);
+  overflow-wrap: anywhere;
+}
+/* The lines under the form: the chosen file, the recording's status and the
+   one-line error. Their text wraps inside the column, never past it. */
+.chat-chosen,
+.chat-rec,
+.chat-error {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.chat-chosen,
+.chat-rec {
+  color: var(--muted);
+}
+.chat-error {
+  color: var(--bad);
+}
+/* The message rows: one card per message, the user's on the
+   right — accent-soft without a border — and Letopis's on the surface with the
+   line border; 85 % wide on a phone and at most 38 rem on a wide screen. The
+   row is positioned so the hidden sender's name (`.visually-hidden`, absolute)
+   is cut inside it and never stretches the page. Long
+   words and URLs wrap inside the card, the text keeps its line breaks, an image
+   never exceeds the card's width, and a changed row keeps its place. */
+.chat-row {
+  position: relative;
+  max-width: min(85%, 38rem);
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+  padding: var(--s2) var(--s3);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.chat-row.chat-in {
+  align-self: flex-end;
+  background: var(--accent-soft);
+  border: 0;
+}
+.chat-row.chat-out {
+  align-self: flex-start;
+}
+/* A row that continues a run of the same side within five minutes:
+   the list's gap spaces the rows 0.75 rem apart, and the run's own 0.25 rem is
+   the gap less the difference — the row pulls up to stand a quarter of a rem
+   under the one before it. */
+.chat-row.chat-run {
+  margin-top: calc(var(--s1) - var(--s3));
+}
+.chat-meta {
+  display: flex;
+  gap: var(--s2);
+  margin: 0 0 var(--s1);
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+.chat-sender {
+  font-weight: 600;
+}
+.chat-line,
+.chat-text {
+  margin: var(--s1) 0;
+  white-space: pre-wrap;
+}
+/* The drawn icons beside the estimate and idea lines: the size of the
+   text they stand in, on the text's baseline like the message component's own
+   icons (messages.css). */
+.chat-line svg {
+  width: 1em;
+  height: 1em;
+  position: relative;
+  top: 0.25em;
+}
+.chat-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--r1);
+  margin: var(--s1) 0;
+}
+.chat-reactions {
+  margin: var(--s1) 0 0;
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+.chat-buttons {
+  display: flex;
+  gap: var(--s2);
+  flex-wrap: wrap;
+  margin-top: var(--s2);
+}
+/* The card's buttons are the one component; `.chat-buttons` above is
+   the row they sit in. */
+/* The recording state: the mic button fills with the bad
+   token and says "Recording" in words — colour is never the only carrier —
+   and the role="status" line announces the start and the end. It keeps its
+   own colours under the pointer and the press: the
+   component's hover and active would sink it to pale grey. */
+.chat-form button.recording {
+  border-color: var(--bad);
+  background: var(--bad);
+  color: var(--on-bad);
+}
+.chat-form button.recording:hover,
+.chat-form button.recording:active,
+.chat-form button.recording:hover:active {
+  border-color: var(--bad);
+  background: var(--bad);
+  color: var(--on-bad);
+}
+.chat-day {
+  align-self: center;
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+.chat-state {
+  margin: 0;
+  color: var(--muted);
+}
+/* The chat's buttons are the one component, including
+   the error line's Reload: no rule of its own, only the phone's size below. */
+/* The phone layout: at 600 px and below the text box
+   takes the whole width on its own row and the three buttons share the row
+   below it, each at least 44 px high. The heading "Chat" is visually hidden at
+   every size — the menu says it — through the sheet's one
+   `.visually-hidden` block in base.css, never a rule of this part. */
+@media (max-width: 600px) {
+  .chat-form {
+    flex-wrap: wrap;
+  }
+  .chat-form textarea {
+    flex: 1 1 100%;
+  }
+  .chat-form button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .chat-form textarea,
+  .chat-form button,
+  .chat-button,
+  .chat-new,
+  .chat-older,
+  .chat-unsent-row button,
+  .chat-error button {
+    min-height: 2.75rem;
+  }
+}
+/* With the keyboard open the screen is short: the chat
+   fills 100dvh and the page scrolls — the menu is scrolled away when the text
+   box gets the focus (chat.js scrolls the chat into view). */
+@media (max-height: 500px) {
+  body:has(.chat) {
+    height: auto;
+    overflow: auto;
+  }
+  .chat {
+    height: 100dvh;
+    flex: 0 0 auto;
+  }
+}
+/* The phone's bars: the chat's heights
+   subtract the top and bottom bars — on the short screen the header stands one
+   row, so --bar-top is counted once; twice would leave an empty strip above the
+   bottom bar — the page's own padding keeps the send form --s2 above the
+   bottom bar, and the short screen's height fills what is left between the two
+   (--s4 the space under the top bar, --s2 the space above the bottom bar),
+   never less than 14rem. The html's scroll-padding-top is the only clearance
+   for a scrollIntoView: a scroll-margin-top here would count
+   the bar twice. The keyboard's fixed section keeps its z-index above the
+   bars. */
+@media (max-width: 59.99rem) {
+  body:has(.chat) {
+    padding-bottom: calc(var(--bar-bottom) + env(safe-area-inset-bottom) + var(--s2));
+  }
+}
+@media (max-width: 59.99rem) and (max-height: 500px) {
+  .chat {
+    height: max(14rem, calc(100dvh - var(--bar-top) - env(safe-area-inset-top) - var(--bar-bottom) - env(safe-area-inset-bottom) - var(--s4) - var(--s2)));
+  }
+}
+/* The phone's keyboard: the document is exactly as high
+   as the screen, so scrollIntoView has nothing to scroll — while a coarse
+   pointer's keyboard covers the form the chat section leaves the document flow
+   and takes the visual viewport's own height and top. The rule above stays for
+   short windows without a touch keyboard. */
+.chat.keyboard {
+  position: fixed;
+  top: var(--chat-top, 0px);
+  left: 0;
+  right: 0;
+  height: var(--chat-height);
+  z-index: 10;
+  box-sizing: border-box;
+  padding: var(--s2);
+  background: var(--bg);
+}

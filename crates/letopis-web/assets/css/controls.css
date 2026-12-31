@@ -1,0 +1,359 @@
+/* Forms: the generic rules every page reuses — a label on its own
+   row with its text above the control, full-width controls at the button's
+   height. Hidden inputs (the CSRF and next fields) stay hidden. The one field
+   that stands outside a form — the token page's read-only field —
+   reads the same rules through `.token-field`, so no page draws its own. The
+   buttons are the one component below; the focus outline is universal
+   there. */
+form label {
+  display: block;
+  margin-bottom: var(--s3);
+}
+form input:not([type="hidden"]),
+input.token-field,
+form select,
+form textarea {
+  display: block;
+  width: 100%;
+  /* Never past the parent and no minimum of their own: a field
+     in a flex or grid parent shrinks to its share instead of pushing the page
+     wider at doubled text on a phone. */
+  max-width: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: var(--s1) var(--s2);
+  margin-top: var(--s1);
+  border: 1px solid var(--control);
+  border-radius: var(--r1);
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+}
+form input[type="hidden"] {
+  display: none;
+}
+/* The field with an error: the bad border on the control itself; the
+   message stands under it in `.is-bad`, no space reserved for it. The rules
+   outrank the shared full-width rule above on specificity. */
+form input:not([type="hidden"])[aria-invalid="true"],
+form select[aria-invalid="true"],
+form textarea[aria-invalid="true"] {
+  border-color: var(--bad);
+}
+/* The field's error line (moved here in — the
+   history filter's date fields read it too, so it stands with the form rules,
+   not in the edit page's own part): the icon and the first line on one
+   baseline, the wrapped lines under the words; the line stands only with a
+   reply, so no space is reserved and the page never jumps. The collector's
+   field reads the same look. */
+.edit-field > .is-bad,
+.collector-field > .is-bad {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: var(--s2);
+  margin: var(--s1) 0 0;
+}
+/* The placeholder keeps the muted token at full strength in both schemes: the browser's dimmed default went nearly invisible in dark mode. */
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+/* The one button component: `.btn` plus exactly one variant —
+   `.btn-primary` for the page's one main action, `.btn-secondary`,
+   `.btn-quiet` (no border until hover) and `.btn-danger` (bad-coloured text
+   and border, filled only on the confirm pages of ). `.btn-primary-soft` is the accent's text and border on no fill — the first button under
+   a chat message. A plain `button` without a class looks like `.btn-secondary`,
+   so a forgotten class is never a second main action. `.btn-small` is the 2 rem
+   button for table rows; on a coarse pointer both are at least 2.75 rem. Inputs
+   and selects take the button's height, so a row of controls lines up. */
+button,
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0 var(--s4);
+  max-width: 100%;
+  border: 1px solid var(--control);
+  border-radius: var(--r1);
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+}
+.btn-secondary {
+  border: 1px solid var(--control);
+  background: transparent;
+  color: var(--accent);
+}
+/* The primary-soft variant: the accent's text and border on no fill —
+   between the filled primary and the plain secondary, and the first button
+   under a chat message. */
+.btn-primary-soft {
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+}
+.btn-primary {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.btn-quiet {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--accent);
+}
+.btn-danger {
+  border: 1px solid var(--bad);
+  background: transparent;
+  color: var(--bad);
+}
+.btn-small {
+  min-height: 2rem;
+  padding: 0 var(--s3);
+}
+@media (pointer: coarse) {
+  .btn,
+  .btn-small,
+  form input:not([type="hidden"]),
+  input.token-field,
+  form select {
+    min-height: 2.75rem;
+  }
+}
+/* Hover: the primary takes the accent-hover token, the others sink.
+   A natively disabled button does not change under the pointer; the exclusion sits in `:where` — `:where` adds no weight,
+   so the chat's recording rules stay stronger than these. */
+.btn-primary:hover:where(:not(:disabled)) {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+.btn:hover:not(.btn-primary):where(:not(:disabled)) {
+  background: var(--sunken);
+}
+.btn-quiet:hover:where(:not(:disabled)) {
+  border-color: var(--control);
+}
+/* Active: nothing moves, one step darker from the token. */
+.btn-primary:active:where(:not(:disabled)) {
+  border-color: color-mix(in srgb, var(--accent-hover) 85%, black);
+  background: color-mix(in srgb, var(--accent-hover) 85%, black);
+}
+.btn:hover:not(.btn-primary):where(:not(:disabled)):active {
+  background: color-mix(in srgb, var(--sunken) 85%, black);
+}
+/* The shown switch keeps its warn look under the pointer (item
+   4): the hover outranks the component's hover; the active ties it and comes
+   later, so it wins — one step darker with color-mix, like the component's own
+   darker steps. */
+.btn.nav-sensitive.is-on:hover:where(:not(:disabled)),
+.btn.nav-sensitive.is-on:active:where(:not(:disabled)) {
+  background: color-mix(in srgb, var(--warn-soft) 85%, black);
+}
+/* Focus: one outline on every focusable thing, keyboard focus only —
+   the old `:focus` rules are gone. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* Disabled and `aria-disabled`: both dimmed.
+   The busy submit sets `aria-disabled`, never `disabled`, so its name and
+   value still go with the post; it takes no pointer. A natively disabled
+   button keeps its tooltip — the pointer stays, the cursor says it. */
+button[aria-disabled="true"] {
+  opacity: 0.55;
+  pointer-events: none;
+  cursor: default;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+/* Busy: the spinner is absolutely positioned inside the button's
+   left padding, so it takes no width and the label never moves;
+   `box-sizing: border-box` keeps it 0.75 rem including its border, and the
+   small row button's spinner is 0.625 rem. */
+button[aria-busy="true"]::before {
+  content: "";
+  position: absolute;
+  /* 1 px from the edge: the ring ends where the label
+     starts on `.btn` and overlaps it by 2 px on `.btn-small`; at 1 px both
+     sizes keep a gap. */
+  left: 1px;
+  top: 50%;
+  box-sizing: border-box;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-top: -0.375rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: btn-spin 0.8s linear infinite;
+}
+.btn-small[aria-busy="true"]::before {
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-top: -0.3125rem;
+}
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Reduced motion: `*` alone loses to `button` and does
+   not reach `::before` — the one rule names the elements and the pseudo
+   elements and wins with `!important`; the busy button then shows the still
+   ring. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+/* Checkboxes and radios are never styled as text inputs (browser
+   check): the generic form rule above gives every input the text-input width,
+   the 2.25rem min-height (the 36px box), padding and margin; the box keeps
+   one known size everywhere — 1.25rem, the trusted line's
+   hint indents past it — border and appearance, and a label holding one
+   renders inline with the box before the text on the same line. The label is
+   a flex row and long words squeeze the box:
+   `flex: none` keeps the box at its size on a phone. The form-scoped
+   selectors tie the generic rule's specificity and come later, so they win
+   inside forms too. */
+input[type=checkbox],
+input[type=radio],
+form input[type=checkbox],
+form input[type=radio] {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  min-height: 0;
+  padding: 0;
+  margin: 0 var(--s2) 0 0;
+}
+form label:has(input[type=checkbox]),
+form label:has(input[type=radio]) {
+  /* A row of its own: inline, the label sat beside the
+     submit and the submit stuck to the check box's words. */
+  display: flex;
+  align-items: center;
+}
+/* The reusable filter row: a wrapping flex row, bottom-aligned —
+   its labels are not full-width blocks (a select label stacks its text above
+   the select, a checkbox label stays inline), selects size to their content
+   and the submit sits on the same row. Later pages with filters reuse
+   `form.filters`; the log page's `nav.filters` row keeps its own rule. */
+form.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  align-items: end;
+  margin-bottom: var(--s4);
+}
+form.filters label {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+  max-width: 100%;
+  min-width: 0;
+}
+form.filters label:has(input[type=checkbox]),
+form.filters label:has(input[type=radio]) {
+  /* The filter row keeps its check boxes beside the others,
+     inline, at the button's height, no margin of its own. */
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  min-height: 2.5rem;
+  margin: 0;
+}
+form.filters select {
+  width: auto;
+  min-width: 10rem;
+  max-width: 100%;
+}
+/* The items list's search field: the one full-width field of the
+   filter row — its own line above the selects and the box. The class stands
+   on the items page's field; the history page's field joins it through
+   its own class, and the standing rows keep their one-row wrap. */
+form.filters label.filters-search,
+form.filters label.history-search {
+  flex: 1 0 100%;
+}
+@media (max-width: 40rem) {
+  /* The items filter form on a phone:
+     the search field keeps its own line; Kind and Topic share one row below
+     it — each half less the gap, so the row always wraps and nothing lies on
+     top of anything — and their selects fill their label with no minimum,
+     because the 10rem minimum pushed the row out at 320 px and at 200 % text.
+     The box keeps the Filter button's line on the next row, so the list
+     starts higher. Only the form that carries the search field changes — the
+     rules reach the labels and selects of that form, not the other rows. */
+  form.filters:has(.filters-search) label:not(.filters-search):not(:has(input[type="checkbox"])) {
+    flex: 1 1 calc(50% - var(--s3));
+    min-width: 0;
+  }
+  form.filters:has(.filters-search) select {
+    width: 100%;
+    min-width: 0;
+  }
+}
+/* The history filter row: the search keeps its own
+   line (the rule above), Kind / Since / Until / Search stand on one. The row
+   aligns at its top — the labels stand on one line even when an error line
+   stands under a date — the date boxes carry no margin of their own and stand
+   as wide as the kind's select, so an error message is no wider than its
+   field; the Search button keeps the inputs' height, one label line and the
+   control's top margin down. On a phone the search and Kind keep their own
+   lines, Since and Until share one — each half less the gap, `min-width: 0`
+   so the row never overlaps (lesson: `flex: 1 1 0` overlaps) — with the
+   Search button after them, no offset. */
+form.filters.history-form {
+  align-items: flex-start;
+}
+form.filters.history-form .edit-field {
+  margin-bottom: 0;
+  width: 10rem;
+}
+form.filters.history-form button[type="submit"] {
+  margin-top: calc(1lh + var(--s1));
+}
+@media (max-width: 40rem) {
+  form.filters.history-form label:not(.history-search),
+  form.filters.history-form .edit-field {
+    flex: 1 1 calc(50% - var(--s3));
+    min-width: 0;
+  }
+  form.filters.history-form label.history-kind {
+    flex: 1 0 100%;
+  }
+  form.filters.history-form button[type="submit"] {
+    margin-top: 0;
+  }
+}
+/* The session's forms: the switch in `header.top` at its right end and
+   Log out at the side menu's end — inline at the button's height, not stacked
+   full-size (browser check). The buttons themselves are
+   the one component. */
+header.top form,
+nav.side form {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+}
+/* The per-row undo button: a small secondary button inside the
+   table cell, like the session forms in the nav — not a full-width accent
+   button. The whole-run button above the table keeps the default form rules. */
+.row-undo {
+  display: inline;
+  margin: 0;
+}

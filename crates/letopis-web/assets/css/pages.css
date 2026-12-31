@@ -1,0 +1,1032 @@
+/* The login box: centred, its h1 above the form. The card look is the shared surface's — one rule with the tiles and the
+   panels: the border no heavier than `--line`, the radius `--r2`, the
+   padding `--s2`/`--s3` and the common surface. */
+.login-box {
+  max-width: 22rem;
+  margin: var(--s7) auto 0;
+}
+/* The brand line in the login card: the mark and the
+   name on one line, the card's heading below. */
+.login-box .brand-line {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin: 0 0 var(--s3);
+}
+.login-box h1 {
+  margin: 0 0 var(--s4);
+}
+/* The login form's hint: the hint stands outside the
+   label, so the label before it keeps no bottom margin of its own — the
+   hint's `--s1` above and `--s3` below do the spacing, and nothing stands
+   between hint and button. The label rule carries more weight than the
+   shared `form label` rule, so its bottom margin loses here alone. */
+form.login-form label:has(+ .hint) {
+  margin-bottom: 0;
+}
+form.login-form .hint {
+  margin: var(--s1) 0 var(--s3);
+}
+/* The step-up page: left aligned where the content of
+   every other page begins — no centring, no top margin; the heading's own
+   rhythm and the same width cap as the login card. */
+.stepup-box {
+  max-width: 22rem;
+}
+/* The item page's body: preformatted text — newlines kept as the
+   owner wrote them, the line wraps instead of overflowing the column. The
+   standing pages reuse the rule for their block text. */
+.pre-wrap {
+  white-space: pre-wrap;
+}
+/* The item page's Markdown body: the renderer's own elements — the
+   code block scrolls inside the column instead of overflowing it, inline code
+   wraps like the record code, the quote keeps a left rule. */
+.md pre {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r1);
+  padding: var(--s2) var(--s3);
+}
+.md code {
+  overflow-wrap: anywhere;
+}
+.md blockquote {
+  margin: var(--s2) 0;
+  padding: var(--s1) var(--s3);
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}
+/* The smaller headings of a Markdown body: body size and bold, so they read
+   as strong lines, with the heading rhythm at the small end. */
+.md h4,
+.md h5,
+.md h6 {
+  font-size: var(--t-md);
+  font-weight: 600;
+  margin: var(--s4) 0 var(--s2);
+}
+/* The edit form's buttons in one row: the component's buttons sit
+   side by side instead of each on its own row. */
+.edit-actions {
+  display: flex;
+  gap: var(--s3);
+  margin-top: var(--s3);
+}
+/* The edit form's Status / Due / Due time row: the three field boxes
+   beside each other, top-aligned when one holds an error message; each control as wide as its content needs and 12 rem at most,
+   never the page's full width. On a phone Status stands on its own row and
+   Due and Due time share one — each half less the gap, so the row always
+   wraps. */
+.edit-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  align-items: flex-start;
+  margin-bottom: var(--s3);
+}
+/* The field's box: the label with its control and hint,
+   the error line outside the label under it — the label's name is not the
+   error — at most as wide as the field; the box carries the gap between
+   fields. */
+.edit-field {
+  min-width: 0;
+  margin-bottom: var(--s3);
+}
+.edit-field > label {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+}
+/* The row's boxes carry no margin of their own: the
+   row's gap does the spacing, so it is never doubled. */
+.edit-row .edit-field {
+  max-width: 12rem;
+  margin-bottom: 0;
+}
+form .edit-row input:not([type="hidden"]),
+form .edit-row select {
+  width: auto;
+  max-width: 12rem;
+}
+@media (max-width: 40rem) {
+  /* Status keeps the whole line: the 12rem cap would
+     let Due share Status's line and drop the time below; the box goes full
+     width and the select keeps its own 12rem. */
+  .edit-row .edit-field:first-child {
+    flex: 1 0 100%;
+    max-width: 100%;
+  }
+  .edit-row .edit-field:not(:first-child) {
+    flex: 1 1 calc(50% - var(--s3));
+  }
+}
+/* The Body field: content-sized, six rows at least and 60dvh at most —
+   `rows="6"` stays for browsers without `field-sizing`, which get the rows and
+   the handle. The minimum counts the control's own padding and border, so six
+   lines stand inside it. */
+form textarea[name="body"] {
+  width: 100%;
+  field-sizing: content;
+  min-height: calc(6lh + var(--s1) * 2 + 2px);
+  max-height: 60dvh;
+}
+/* The preview's frame: a bordered section below the
+   form so the rendered body reads as a preview, not as part of the form. */
+section.preview {
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+  padding: var(--s3) var(--s4);
+  margin-top: var(--s4);
+  background: var(--surface);
+}
+/* A heading inside a box starts at the box's top edge: the preview's heading
+   sits under the frame, not above it. */
+section.preview h2 {
+  margin-top: 0;
+}
+/* The field hints: a short line under an input. */
+small.hint {
+  display: block;
+  color: var(--muted);
+}
+/* The settings index's heading row: the heading with the one
+   link beside it — the link calm at the small type, not a button. */
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s3);
+}
+.page-head h1 {
+  margin-bottom: 0;
+}
+/* "History of changes" (b): at least 24 px to press —
+   padding only, no visible change. */
+.head-link {
+  padding: var(--s1) 0;
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+/* The restart link in the heading row (a; made it
+   the quiet "Restart Letopis…" link). Below 40rem the title stands on a line
+   of its own and the two links share the line under it: the
+   --s4 row gap stands between the title and the links, and the links stand
+   --s3 apart; from 40rem up the restart link stands at the row's right. Only
+   the head that carries the restart link: the clients head keeps its grid and
+   its --s2 row gap. */
+@media (max-width: 39.99rem) {
+  .page-head:has(> .head-apply) {
+    row-gap: var(--s4);
+  }
+  .page-head:has(> .head-apply) h1 {
+    flex-basis: 100%;
+  }
+}
+@media (min-width: 40rem) {
+  .head-apply {
+    margin-left: auto;
+  }
+}
+/* The clients heading row: a grid with
+   areas — the heading, the intro and the real "Add client" button, the html
+   keeping its heading, button, intro order. A flex basis never took a line of
+   its own here — `main p`'s 70ch clamp — so the grid does: on a phone the
+   areas stack title, intro, add; from 40rem up the button stands at the row's
+   right end of the heading's line and the intro spans below. The intro keeps
+   no margin of its own — `main p`'s default 1em stood 24/28 px inside the grid
+   — and the grid's own --s4 bottom margin gives the distance to the list. */
+.clients-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "title" "intro" "add";
+  row-gap: var(--s2);
+  margin-bottom: var(--s4);
+}
+.clients-head h1 {
+  grid-area: title;
+}
+.clients-head .intro {
+  grid-area: intro;
+  margin: 0;
+}
+.clients-head .btn {
+  grid-area: add;
+  justify-self: start;
+}
+@media (min-width: 40rem) {
+  .clients-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "title add" "intro intro";
+    align-items: center;
+  }
+  .clients-head .btn {
+    justify-self: end;
+  }
+}
+/* The settings pages: the group headings
+   and the one row per key — the name column beside the entry's box column (the
+   edit form with Save, or the value text with its sentence, and the muted line
+   under them). The row wraps: on a phone the name stands on its own line above
+   and the box and Save share the next; from 40rem up the name column stands
+   beside and the box column carries a 12rem floor — when the two do not fit
+   side by side the row wraps the same way. */
+.setting-group h2 {
+  margin: var(--s5) 0 var(--s1);
+  font-size: var(--t-lg);
+  /* The group heading is a dotted key parent (`collector.laptop.folders`): it
+     wraps like the name column does, so a long name never runs past the phone
+     at doubled text ('s test found it). */
+  overflow-wrap: anywhere;
+}
+.setting-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--s1) var(--s3);
+  border-top: 1px solid var(--line);
+  padding: var(--s2) 0;
+}
+.setting-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  flex: 0 0 14rem;
+}
+.setting-value {
+  overflow-wrap: anywhere;
+}
+/* The entry's box column: the control row and the muted line
+   under it, standing together — the 12rem floor is what the row wraps on when
+   the name column and the floor do not fit side by side. */
+.setting-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  flex: 1 1 12rem;
+  min-width: 12rem;
+}
+.setting-entry form.setting-form {
+  display: flex;
+  /* The box and Save share the row; the row wraps when both do not fit — at normal text nothing wraps. */
+  flex-wrap: wrap;
+  gap: var(--s2);
+  align-items: stretch;
+  margin: 0;
+}
+.setting-entry form.setting-form input:not([type="hidden"]),
+.setting-entry form.setting-form select,
+.setting-entry form.setting-form textarea {
+  margin-top: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+/* The box's basis 4 rem: Save moves under the box when both do not fit at
+   doubled text on a phone; the box keeps
+   its share beside Save at every normal size — the textarea's generic
+   `width: 100%` would otherwise take the whole row and drop Save under it. */
+.setting-entry form.setting-form input:not([type="hidden"]),
+.setting-entry form.setting-form select,
+.setting-entry form.setting-form textarea {
+  flex: 1 1 4rem;
+}
+/* Save keeps its own height beside a tall name or a textarea:
+   the stretch levels the controls of one row, the button stands at the
+   component's height and the one-line box never stretches. */
+.setting-entry form.setting-form button {
+  align-self: start;
+}
+/* The yes/no and number controls (b): at most 16 rem wide,
+   Save directly beside; text and lists keep the full width. */
+.setting-entry form.setting-form select,
+.setting-entry form.setting-form input[inputmode="decimal"] {
+  max-width: 16rem;
+}
+.setting-body > .hint {
+  margin: 0;
+  font-size: var(--t-xs);
+  color: var(--muted);
+}
+/* The muted line under the entry:
+   where the value comes from and the quiet removal form when it
+   is saved here. A wrapping flex row on the baseline: the words and the
+   button's label share one line, and the button's own negative block margin
+   keeps its tap box from setting the row's height — "saved here" and "from the
+   config file" stand at the same height. The row stands a --s4 step under the
+   box — the column's --s1 gap plus a --s3 step — so the button's box and its
+   focus ring stay clear of the input; the --s2 column gap stands between the
+   words and the button, and the --s4 row gap keeps a wrapped button off the
+   words. */
+.setting-muted {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--s2);
+  row-gap: var(--s4);
+  margin: 0;
+  margin-block-start: var(--s3);
+  font-size: var(--t-xs);
+  color: var(--muted);
+}
+/* The removal button keeps its tap height beside the words:
+   the negative block margin centres its box on the text line —
+   2.75rem on a coarse pointer, where the component is taller. */
+.setting-muted button {
+  margin-block: calc((1lh - 2.5rem) / 2);
+}
+@media (pointer: coarse) {
+  .setting-muted button {
+    margin-block: calc((1lh - 2.75rem) / 2);
+  }
+}
+.setting-muted form {
+  margin: 0;
+}
+@media (max-width: 40rem) {
+  /* On a phone the name stands on its own line above and the box column — the
+     control row with Save, and the muted line under it — takes the next; no minimum of its own, so the box fills the row. */
+  .setting-entry > .setting-name {
+    flex: 1 1 100%;
+  }
+  .setting-entry > .setting-body {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}
+/* The add-a-key row: the key and value fields in edit-field boxes on
+   one row with the button at their foot; stacked on narrow screens. With a
+   message under the Key field the three stand at the top: the
+   button keeps the inputs' height, one label line and the control's top margin
+   down, like the history form's Search button. */
+.setting-add-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  align-items: flex-start;
+}
+.setting-add-row .edit-field {
+  margin-bottom: 0;
+}
+.setting-add-row .edit-field:first-child {
+  flex: 0 0 14rem;
+}
+.setting-add-row .edit-field:nth-child(2) {
+  flex: 1 1 auto;
+}
+.setting-add-row button[type="submit"] {
+  margin-top: calc(1lh + var(--s1));
+}
+@media (max-width: 40rem) {
+  .setting-add-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .setting-add-row .edit-field:first-child,
+  .setting-add-row .edit-field:nth-child(2) {
+    flex: 0 0 auto;
+  }
+  .setting-add-row button[type="submit"] {
+    margin-top: 0;
+  }
+}
+/* The inbox: the entries and their
+   button row. Each entry is a card on the common surface — the border no
+   heavier than `--line`, the radius `--r2`, the padding `--s3` like every
+   other surface and `--s3` between cards; its buttons sit in one wrapping row
+   under it. The card's `h3` is the question or the summary; the change list
+   carries no indent beyond its bullet; the muted "was:" line of a rename
+   stands on its own line under the changed title. */
+.inbox-card {
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+  padding: var(--s3);
+  margin: var(--s3) 0;
+  background: var(--surface);
+}
+.inbox-card h3 {
+  margin: 0 0 var(--s1);
+  font-size: var(--t-md);
+}
+.inbox-card p {
+  margin: var(--s1) 0;
+}
+.inbox-card ul {
+  margin: var(--s1) 0;
+  padding-left: var(--s4);
+}
+.inbox-was {
+  display: block;
+}
+.inbox-reveal {
+  margin-top: var(--s2);
+}
+.inbox-buttons {
+  display: flex;
+  gap: var(--s2);
+  flex-wrap: wrap;
+  margin-top: var(--s2);
+}
+.inbox-buttons form {
+  margin: 0;
+}
+/* The API clients page's forms: the
+   client page's scopes form and the add page's form stack their blocks with
+   visible spacing; the scope boxes stand one under the other, each
+   box right next to its own text; and the forms' buttons keep the width of
+   their words and stand left — the column's stretch would make them
+   as wide as the page, on a phone too. */
+.client-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin: 0 0 var(--s3);
+}
+.client-form .btn {
+  align-self: flex-start;
+}
+/* A step of room above "Add client": the flex gap is --s2,
+   8 px between the trusted line's hint and the button — too little for the
+   one action of the page; the primary button takes a --s3 step of its own.
+   Only /clients/new has a primary button in a client form. */
+.client-form .btn-primary {
+  margin-top: var(--s3);
+}
+.client-form fieldset.scope-set {
+  border: 1px solid var(--line);
+  border-radius: var(--r1);
+  margin: 0;
+  /* A --s4 inside padding: the boxes stand a full step off the
+     frame, not the --s2 the form's gap gives. */
+  padding: var(--s4);
+}
+.client-form .scope-boxes {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s1);
+}
+.client-form .scope-boxes label {
+  /* Beside the others, at the button's height. */
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  margin: 0;
+}
+/* The trusted line stands a --s4 step under the scope frame:
+   the form's --s2 gap and this --s2 together, so "May see sensitive items"
+   stands a full step below the frame. */
+.client-form .trusted-line {
+  margin-top: var(--s2);
+}
+/* The trusted tick box's line: the label holds the box
+   and its words, the hint stands as the line's next child — directly under the
+   words, at the same left edge. The box takes the sheet's one known size
+   (1.25rem, controls.css) so the hint can indent past it and its
+   own right margin. */
+.client-form .trusted-line .hint {
+  margin: var(--s1) 0 0 calc(1.25rem + var(--s2));
+}
+/* The label keeps no margin of its own: the shared
+   `form label` rule's --s3 bottom margin pushed the hint 12 px too low —
+   zero it, so the hint stands directly under the words. */
+.client-form .trusted-line label {
+  margin-bottom: 0;
+}
+/* The confirm page's one look, one shell for the four
+   pages that ask (`src/pages/confirm.rs`): the warning in the text colour — it
+   is the most important text on the page, not the muted intro — and the
+   action's button with the Cancel link on one row below it, button first,
+   wrapping on the phone. The row is a flex row, so the button keeps the width
+   of its words on every page. */
+.confirm-text {
+  color: var(--text);
+}
+.confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+  margin: var(--s4) 0;
+}
+.confirm-actions form {
+  margin: 0;
+}
+/* The token row: the visible "Token" label on its
+   own line, under it the read-only field and the Copy button on one line —
+   the field's real basis makes the button wrap under it on a phone — and the
+   field's top margin reset, so the two stand level. The field's own look
+   comes from the shared form rules through `.token-field`. */
+.token-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  margin: var(--s3) 0;
+}
+.token-row label {
+  flex-basis: 100%;
+  margin: 0;
+}
+.token-row input {
+  flex: 1 1 20rem;
+  min-width: 0;
+  margin-top: 0;
+}
+/* The usage page: the window's tiles, the server-rendered charts and
+   the month's budget bar. The bars take their colour from the accent token —
+   enough contrast in light and dark — and every bar carries its value as text
+   in its `<title>` and in the visible tables, so colour is never the only
+   carrier. The chart scales with the page: a fixed `viewBox` and a full-width
+   box, so nothing is cropped on a 390 px screen. */
+ul.tiles {
+  display: grid;
+  /* The tile's minimum never past the row: at doubled text on
+     a phone the track keeps the page's width instead of pushing it out. */
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  gap: var(--s2);
+  list-style: none;
+  margin: var(--s2) 0 var(--s4);
+  padding: 0;
+}
+/* The month and the charts stand on the shared card surface like the tiles — one rule, the same border, radius, padding and surface.
+   The login card joins it: the same look, no new
+   surface of its own. */
+ul.tiles li,
+.panel,
+.login-box {
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+  padding: var(--s2) var(--s3);
+  background: var(--surface);
+}
+/* The tiles' numbers: the number first, large and tabular; the
+   second line muted and small — the failed count under calls, the in/out
+   split under tokens. A zero tile is left out by the page. */
+ul.tiles .tile-num {
+  font-size: var(--t-xl);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+ul.tiles .tile-sub {
+  display: block;
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+/* The model list's provider: on the model's own line after
+   " · ", muted — inline, never a block that slips under the next column. */
+.model-provider {
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+svg.chart {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  /* Fixed height: the 1000x104 viewBox with
+     `height: auto` drew 37 px on a 390 px screen; 8 rem keeps the bars and
+     the baseline readable, and `preserveAspectRatio="none"` on the SVG lets
+     it stretch — no text stands inside it. The margins stand with the figure, so the plot grid's columns share the SVG's exact box. */
+  height: 8rem;
+  margin: 0;
+}
+svg.chart .bar {
+  fill: var(--accent);
+}
+/* The chart's plot: the guide values stand as HTML text at the
+   chart's left — the top line's round number and the bottom line's 0 — in a
+   grid column beside the SVG, aligned to its two lines; the top guide line
+   takes --line like the baseline. */
+.chart-plot {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s2);
+}
+.chart-scale {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-items: end;
+  /* The guide's texts start at the plot's left edge, like the first
+     day and the legend. */
+  justify-items: start;
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+svg.chart .chart-guide {
+  fill: var(--line);
+}
+/* The failed calls' second segment in the bad colour, with the two-word
+   legend: the word and the legend carry it, never colour alone. */
+svg.chart .bar-failed {
+  fill: var(--bad);
+}
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  /* The legend may wrap: at doubled text on a phone the two
+     pieces stand on two rows instead of pushing the page wider. */
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: var(--t-xs);
+  margin: var(--s1) 0 0;
+  max-width: none;
+}
+.chart-legend .swatch {
+  width: var(--s2);
+  height: var(--s2);
+  border-radius: var(--r1);
+}
+.chart-legend .swatch-failed {
+  background: var(--bad);
+}
+.chart-legend .swatch-calls {
+  background: var(--accent);
+}
+/* The day table's drawer: the closed `<details>` that holds the
+   charts' full text version. */
+details.day-details {
+  margin: var(--s2) 0 var(--s4);
+}
+details.day-details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+/* The charts' figure: the plain-HTML caption — the highest
+   day above, the first and last day under the bars at the ends — because SVG
+   text would shrink on a phone; the thin baseline takes the `--line` token,
+   never colour alone. */
+figure.chart-fig {
+  margin: var(--s2) 0 var(--s4);
+}
+figure.chart-fig figcaption {
+  color: var(--muted);
+  margin-bottom: var(--s1);
+}
+.chart-days {
+  display: flex;
+  justify-content: space-between;
+  /* The labels may wrap: three dates never push the page wider
+     than the screen at doubled text on a phone. */
+  flex-wrap: wrap;
+  gap: var(--s2);
+  color: var(--muted);
+  font-size: var(--t-xs);
+  margin: var(--s1) 0 0;
+  /* The prose cap (main p) would hold the labels to 70ch and the last date
+     would stand under the middle of the chart; the labels span the chart. */
+  max-width: none;
+}
+svg.chart .chart-baseline {
+  fill: var(--line);
+}
+/* The month part: the sum large at --t-xl, the budget bar one SVG
+   with classes only — track on --sunken, the accent up to the budget, the
+   over part in bad, the mark at the budget on --text — and the state's words
+   in warn (close) or bad (over). The bar keeps the width the old
+   `<progress>` had (30rem), no new hue. */
+.month-sum {
+  font-size: var(--t-xl);
+  font-weight: 600;
+}
+svg.budget-chart {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  height: var(--s3);
+}
+svg.budget-chart .budget-track {
+  fill: var(--sunken);
+}
+svg.budget-chart .budget-fill {
+  fill: var(--accent);
+}
+svg.budget-chart .budget-over {
+  fill: var(--bad);
+}
+svg.budget-chart .budget-mark {
+  fill: var(--text);
+}
+/* The month card's rows: the first row stands right
+   under the card's padding — no margin above it — and --s2 stands between
+   the rows; the rows' own margins stand down. The charts' figures keep the
+   spacing they were given. */
+div.panel > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+div.panel > * + * {
+  margin-top: var(--s2);
+}
+.month-over {
+  color: var(--bad);
+  font-weight: 600;
+}
+.month-near {
+  color: var(--warn);
+  font-weight: 600;
+}
+/* The start page's "Needs you" rows: the rows stand on
+   the same surface as the other lists — one card, a --line between rows, none
+   after the last. The row's link never breaks inside its words; the sentence
+   wraps beside it, and when both do not fit the row wraps the link under the
+   words instead of cutting it at the card's edge. */
+ul.needs {
+  list-style: none;
+  margin: var(--s3) 0;
+  padding: 0;
+  background: var(--surface);
+  border-radius: var(--r2);
+  overflow: hidden;
+}
+ul.needs li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  min-height: 2.75rem;
+  padding: var(--s2) var(--s3);
+}
+ul.needs li + li {
+  border-top: 1px solid var(--line);
+}
+ul.needs a {
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+/* The summary rows are tap targets (5): every `<summary>` opens
+   what it stands for — 24 px at the least, and the phone's 44 px below 60rem,
+   where the run page's "Raw details" stood at 21. The "System" summary keeps
+   its own 44 px everywhere. The words stand centred in the row — the
+   space above and below differs by no more than 3 px: the height and
+   the centring come from symmetric `padding-block` against the normal line
+   height — never a `line-height` of the row's height, which stretched every
+   line of a wrapped summary. The drawn marker stands as it was. */
+summary {
+  min-height: 1.5rem;
+  padding-block: max(0px, (1.5rem - 1lh) / 2);
+}
+@media (max-width: 59.99rem) {
+  summary {
+    min-height: 2.75rem;
+    padding-block: max(0px, (2.75rem - 1lh) / 2);
+  }
+}
+/* The "System" summary carries the h2 look so the
+   collapsed section still reads as a page heading; the inner sections drop to
+   h3. It stands at the tap floor and is a pointer target. The
+   word "System" is a real `h2` inside the summary so a screen reader hears it
+   as a heading and the inner h3 nest under it, not under "Last changes"; the
+   h2 stays inline with no margin of its own, the marker keeps its line, and the
+   gap to the first h3 halves to the summary's own --s3 bottom margin. */
+details.system summary {
+  font-size: var(--t-xl);
+  font-weight: 600;
+  margin: var(--s6) 0 var(--s3);
+  min-height: 2.75rem;
+  padding-block: max(0px, (2.75rem - 1lh) / 2);
+  cursor: pointer;
+}
+details.system summary h2 {
+  display: inline;
+  margin: 0;
+}
+details.system > section:first-of-type > h3 {
+  margin-top: 0;
+}
+/* The standing page's blocks: paragraphs, not bullets — the block
+   stands as one piece, its sources under it. The block's paragraphs carry no
+   bottom margin of their own: the source line's quarter
+   step does the spacing under them. The exclusion sits in `:where(…)`: it carries no weight, so the source line's own bottom margin —
+   the full step above the next block — wins over it. */
+.block {
+  margin: 0 0 var(--s3);
+}
+:where(.block) p {
+  margin-bottom: 0;
+}
+/* The flagged tag's sentence: the reason under the tag, in the bad
+   colour the old marker carried. */
+.flag-line {
+  margin: var(--s2) 0 0;
+}
+.flag-why {
+  color: var(--bad);
+  margin: var(--s1) 0 0;
+}
+/* The block's sources: a small closed part — the summary muted at
+   `--t-sm` and at least the tap floor on a coarse pointer — never the big
+   "System" look. It belongs to its block: a quarter
+   step under the block's words and a full step above the next block, single
+   or folded alike. */
+details.sources {
+  font-size: var(--t-sm);
+  margin-top: var(--s1);
+  margin-bottom: var(--s4);
+}
+details.sources summary {
+  color: var(--muted);
+  cursor: pointer;
+}
+@media (pointer: coarse) {
+  details.sources summary {
+    min-height: 2.75rem;
+  }
+}
+/* The coarse sources summary centres its words in the 44 px row: the pinned rule above stays exactly as it is, the padding comes
+   after it — the words no longer sit at the top of the row. */
+@media (pointer: coarse) {
+  details.sources > summary {
+    padding-block: max(0px, (2.75rem - 1lh) / 2);
+  }
+}
+/* The one source: a small link on its own line, the removed count
+   beside it; the same step under its block and above the next. */
+.source-line {
+  font-size: var(--t-sm);
+  margin-top: var(--s1);
+  margin-bottom: var(--s4);
+}
+/* The log's day headings: sticky over the rows that scroll under
+   them — the page background so no row shows through, and a z-index below
+   the phone's bars (5). Below 60rem the heading stands under the top bar;
+   from 60rem at the top of the page. */
+.log-day h2 {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--bg);
+}
+@media (max-width: 59.99rem) {
+  .log-day h2 {
+    top: 3rem;
+  }
+}
+/* The history record (its own class —
+   `.record` belongs to the plugins page's blocks and has its own rules):
+   one thing — a --s3 step above and below, --s1 between the title, the line
+   and the text, no paragraph margins of their own. On a phone a long place is
+   cut to two lines — the link keeps the full address in its href. */
+.history-record {
+  margin: var(--s3) 0;
+  /* overflow-wrap: anywhere — a long address with no
+     break point is broken where it must, inside the record's width. */
+  overflow-wrap: anywhere;
+}
+.history-record h3,
+.history-record p {
+  margin: 0;
+}
+.history-record h3 + p,
+.history-record p + p {
+  margin-top: var(--s1);
+}
+@media (max-width: 40rem) {
+  .history-record p.muted a {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+/* The run page's heading row: the words at the left, the
+   undo-all form at the row's right from 40rem up, below the words on a
+   phone. */
+.run-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+@media (min-width: 40rem) {
+  .run-head {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s3);
+  }
+  /* The undo-all form keeps its width (4): the button stays on
+     one line, the heading's words take the rest and wrap. */
+  .run-head > div {
+    min-width: 0;
+  }
+  .run-undo {
+    flex: none;
+  }
+  .run-undo .btn {
+    white-space: nowrap;
+  }
+}
+/* The row's sentence: weight 600 on this line only, on a phone
+   too — the cell's own 600 stops at the line. */
+.run-what-line {
+  font-weight: 600;
+}
+/* The run page's changed-field lines: the "Label: old → new"
+   lines under the row's sentence — muted at `--t-sm` and weight 400, no
+   bullets, a quarter step above them. */
+.field-lines {
+  margin: var(--s1) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: var(--t-sm);
+  font-weight: 400;
+}
+/* The row's reason: muted at `--t-sm` and weight 400, under the
+   field lines. */
+.run-what-reason {
+  margin: var(--s1) 0 0;
+  font-size: var(--t-sm);
+  font-weight: 400;
+}
+/* The run page's closed "Raw details": reads like a page's
+   sources — `--t-sm`, muted summary. */
+details.run-raw {
+  font-size: var(--t-sm);
+  margin-top: var(--s1);
+}
+details.run-raw summary {
+  color: var(--muted);
+  cursor: pointer;
+}
+/* The review page's "The program": the closed part
+   stands a step above the approve form — the tick box never sticks to it. */
+details.review-program {
+  margin-bottom: var(--s4);
+}
+/* The run page's sensitive line: "Some changes are sensitive." with
+   the inbox's reveal button on one wrapping line above the list — the
+   sentence muted, the form carries no margin of its own. */
+.run-reveal {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+  flex-wrap: wrap;
+  margin-top: var(--s2);
+}
+.run-reveal p {
+  margin: 0;
+}
+/* The run page's closed "Raw details" (2): weight 400 in both
+   looks — the stacked title cell's 600 stops at the cell, and this rule, more
+   specific than that cell's rule, sets the block at 400. Weight 600 is only
+   for the sentence line. */
+.run-list table.list .list-title details.run-raw {
+  font-weight: 400;
+}
+/* The run page's table (1): on the wide look State and Undo take
+   only the width they need — State fits "Undone today 11:30" on one line —
+   and What takes all the rest; the cells of a row start at the top, so the
+   Undo button stands beside the sentence, not in the middle. Only this table,
+   by its own class, and only where the list is a table: the stacked phone
+   layout stays as the sheet gives it. */
+@container (min-width: 52rem) {
+  .run-list table.list .list-title {
+    width: auto;
+  }
+  .run-list table.list .list-status {
+    width: 1%;
+    white-space: nowrap;
+  }
+  .run-list table.list .list-actions {
+    width: 1%;
+  }
+  .run-list table.list td {
+    vertical-align: top;
+  }
+}
+/* The restart wait's indeterminate bar: a sunken track with an
+   accent segment sweeping across it. The sheet's one reduced-motion rule stops
+   every animation, so the bar stands still there. */
+.restart-bar {
+  position: relative;
+  height: var(--s1);
+  margin: var(--s3) 0;
+  border-radius: var(--r1);
+  background: var(--sunken);
+  overflow: hidden;
+}
+.restart-bar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  border-radius: var(--r1);
+  background: var(--accent);
+  animation: restart-sweep 1.2s linear infinite;
+}
+@keyframes restart-sweep {
+  from {
+    left: -40%;
+  }
+  to {
+    left: 100%;
+  }
+}
+/* The AI tasks' role cell: the sentence, the chain and the thinking
+   line stand one under the other in the stacked row, a token's gap between;
+   the tags and the /ai links ride inline inside their line. */
+.role-lines {
+  display: grid;
+  gap: var(--s1);
+}

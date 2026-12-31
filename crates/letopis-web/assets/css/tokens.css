@@ -1,0 +1,81 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --sunken: #eceff3;
+  --line: #dce1e7;
+  --control: #7c8591;
+  --text: #1b1f24;
+  --muted: #565e68;
+  --accent: #2456a4;
+  --accent-hover: #1c4686;
+  --on-accent: #ffffff;
+  --accent-soft: #e6edf8;
+  --ok: #1d6b34;
+  --ok-soft: #e6f4ea;
+  --warn: #7f4d00;
+  --warn-soft: #fdf1dc;
+  --bad: #b3261e;
+  --bad-soft: #fceae8;
+  --on-bad: #ffffff;
+  /* The sheet's backdrop: black at 40 %. */
+  --scrim: rgba(0, 0, 0, 0.4);
+  /* Spacing, radius, type and motion: defined once, here in the light palette. */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4rem;
+  --r1: 0.375rem;
+  --r2: 0.625rem;
+  --t-xs: 0.8125rem;
+  --t-sm: 0.875rem;
+  --t-md: 1rem;
+  --t-lg: 1.125rem;
+  --t-xl: 1.375rem;
+  --t-2xl: 1.75rem;
+  --dur-fast: 120ms;
+  --dur-in: 180ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* The phone's bars: the top bar's height and the bottom bar's, each
+     before the safe area; landscape trims the bottom bar. */
+  --bar-top: 3rem;
+  --bar-bottom: 3.5rem;
+}
+/* The dark palette stands only on screen: printing from a dark
+   screen gets the light palette, and the print block in frame.css declares the
+   paper light with the muted text black. */
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111418;
+    --surface: #1a1e24;
+    --sunken: #0d1013;
+    --line: #2f363f;
+    --control: #788290;
+    --text: #e6e9ed;
+    --muted: #a3abb6;
+    --accent: #8ab4f0;
+    --accent-hover: #a6c6f5;
+    --on-accent: #0d1520;
+    --accent-soft: #1e2c42;
+    --ok: #82d196;
+    --ok-soft: #16301e;
+    --warn: #e8b75f;
+    --warn-soft: #33270f;
+    --bad: #ff9a91;
+    --bad-soft: #3b1a18;
+    --on-bad: #1f0a08;
+    /* The sheet's backdrop: black at 60 %. */
+    --scrim: rgba(0, 0, 0, 0.6);
+  }
+}
+/* Landscape: the bottom bar is 2.75rem there, the word beside the
+   icon. */
+@media (max-height: 30rem) {
+  :root {
+    --bar-bottom: 2.75rem;
+  }
+}

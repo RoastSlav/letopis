@@ -1,0 +1,32 @@
+[package]
+name = "letopis-chat"
+description = "Letopis Discord gateway, Telegram Bot API adapter and ntfy notifier."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+letopis-core = { workspace = true }
+async-trait = { workspace = true }
+jiff = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+twilight-gateway = { workspace = true }
+twilight-http = { workspace = true }
+twilight-model = { workspace = true }
+twilight-util = { workspace = true }
+
+[dev-dependencies]
+async-trait = { workspace = true }
+wiremock = { workspace = true }
+# The ntfy tests build a reqwest client, which needs a crypto provider: the workspace
+# builds reqwest with `rustls-no-provider` (R10), like letopis-llm and letopis-fetch.
+rustls = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,29 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Remove tokens, ids and personal text before you paste anything.
+  - type: textarea
+    attributes:
+      label: What happened
+      description: And what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Version
+      description: "`letopis --version`, or the commit."
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Setup and log lines
+      description: Docker or source build, channel, kind of model provider, and the relevant log lines.
+      render: text

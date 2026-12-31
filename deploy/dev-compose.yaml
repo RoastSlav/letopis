@@ -1,0 +1,15 @@
+# Development database: `docker compose -f deploy/dev-compose.yaml up -d`
+# Then: export LETOPIS_TEST_DATABASE_URL=postgres://letopis:letopis@127.0.0.1:55432/letopis
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: letopis
+      POSTGRES_PASSWORD: letopis
+      POSTGRES_DB: letopis
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - letopis-dev-pg:/var/lib/postgresql/data
+volumes:
+  letopis-dev-pg:

@@ -1,0 +1,17 @@
+# Lint levels live in Cargo.toml [workspace.lints].
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-print-in-tests = true
+allow-dbg-in-tests = true
+
+disallowed-methods = [
+    { path = "std::process::Command::new", reason = "Only letopis-llm, the hub's plugin host and the desktop helper letopis-desk may spawn processes, argv only (ARCHITECTURE.md R3)." },
+    { path = "tokio::process::Command::new", reason = "Only letopis-llm, the hub's plugin host and the desktop helper letopis-desk may spawn processes, argv only (ARCHITECTURE.md R3).", allow-invalid = true },
+    { path = "std::env::set_var", reason = "Not thread-safe. Pass configuration explicitly." },
+    { path = "std::env::remove_var", reason = "Not thread-safe. Pass configuration explicitly." },
+    { path = "std::thread::sleep", reason = "Use tokio::time and the Clock port." },
+    { path = "std::time::SystemTime::now", reason = "Use the Clock port (ARCHITECTURE.md R14)." },
+    { path = "jiff::Timestamp::now", reason = "Use the Clock port (ARCHITECTURE.md R14)." },
+    { path = "jiff::ZonedDateTime::now", reason = "Use the Clock port (ARCHITECTURE.md R14)." },
+]

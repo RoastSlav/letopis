@@ -1,0 +1,9 @@
+[Unit]
+Description=Give every Hermes profile the Letopis memory provider
+
+[Service]
+Type=oneshot
+Environment=PLUGIN_SRC=%h/letopis/integrations/hermes/letopis
+Environment=HERMES_BIN=%h/.local/bin/hermes
+ExecStartPre=/usr/bin/sleep 10
+ExecStart=%h/letopis/integrations/hermes/sync-profiles.sh

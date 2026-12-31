@@ -1,0 +1,124 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "xtask"]
+default-members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+publish = false
+
+# Every dependency version lives here (ARCHITECTURE.md R10).
+# Crates opt in with `name = { workspace = true, features = [...] }`.
+[workspace.dependencies]
+# Internal crates
+letopis-core = { path = "crates/letopis-core" }
+letopis-config = { path = "crates/letopis-config" }
+letopis-store = { path = "crates/letopis-store" }
+letopis-llm = { path = "crates/letopis-llm" }
+letopis-fetch = { path = "crates/letopis-fetch" }
+letopis-engine = { path = "crates/letopis-engine" }
+letopis-chat = { path = "crates/letopis-chat" }
+letopis-vault = { path = "crates/letopis-vault" }
+letopis-api = { path = "crates/letopis-api" }
+letopis-web = { path = "crates/letopis-web" }
+letopis-hub = { path = "crates/letopis-hub" }
+letopis-memory = { path = "crates/letopis-memory" }
+letopis-plugin-sdk = { path = "crates/letopis-plugin-sdk" }
+letopis-client = { path = "crates/letopis-client" }
+letopis-testkit = { path = "crates/letopis-testkit" }
+
+# Foundation
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+toml = "1.1.8"
+thiserror = "2.0.21"
+anyhow = "1.0.104"
+async-trait = "0.1.92"
+jiff = { version = "1.1.0", features = ["serde"] }
+uuid = { version = "1.29.0", features = ["v7", "serde"] }
+secrecy = "0.10.3"
+# Wiping secret bytes from memory on drop: the master key, the TOTP
+# seed, the issued token and the setup material.
+zeroize = { version = "1.9", features = ["derive"] }
+rpassword = "7.5"
+sha2 = "0.11"
+hex = "0.4"
+rust_decimal = { version = "1", default-features = false, features = ["std"] }
+getrandom = "0.4"
+# Web login primitives: argon2id passwords, HMAC-SHA1 for TOTP, constant-time compares.
+argon2 = "0.6"
+hmac = "0.13"
+sha1 = "0.11"
+subtle = "2.6"
+chacha20poly1305 = "0.10"
+base64 = "0.23.1"
+regex = "1.13.1"
+unicode-general-category = "1.1.0"
+url = "2"
+clap = { version = "4.6.7", features = ["derive", "env"] }
+
+# Signing the Enable Banking API token (pure-Rust RSA backend: no C toolchain).
+# RUSTSEC-2023-0071 (a timing attack on `rsa`) does not apply in practice: the key is your
+# own and signing is local.
+jsonwebtoken = { version = "10", default-features = false, features = ["rust_crypto", "use_pem"] }
+
+# Async runtime and observability
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "time", "sync", "signal", "process", "fs", "io-util", "net"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+
+# Adapters
+sqlx = { version = "0.9.0", default-features = false, features = ["runtime-tokio", "postgres", "sqlite-bundled", "migrate", "derive", "macros", "uuid", "json", "chrono"] }
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "rustls-no-provider", "http2", "charset", "multipart", "gzip"] }
+rustls = { version = "0.23.46", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+scraper = "0.26"
+twilight-gateway = { version = "0.18.0", default-features = false, features = ["rustls-webpki-roots", "twilight-http", "zlib"] }
+twilight-http = { version = "0.18.0", default-features = false, features = ["rustls-webpki-roots"] }
+twilight-model = "0.18.0"
+twilight-util = { version = "0.18.0", features = ["builder"] }
+
+# HTTP server (the API; the web UI reuses it)
+axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "tokio", "query", "matched-path", "original-uri", "form", "multipart"] }
+# HTML templates for the web UI: render to a String, never maud's axum feature.
+maud = "0.27"
+
+# MCP server (the /mcp endpoint of the API). rmcp-macros is pinned to the same
+# version: 3.16 does not build with rmcp 3.12.1, so the two pins move together.
+rmcp = { version = "=3.12.1", default-features = false, features = ["server", "macros", "transport-streamable-http-server"] }
+rmcp-macros = "=3.12.1"
+tokio-util = "0.7.20"
+
+# Testing
+tower = { version = "0.5.3", default-features = false, features = ["util"] }
+http-body-util = "0.1.5"
+http-body = "1.1.0"
+insta = "1.49.0"
+wiremock = "0.6.5"
+tempfile = "3.27.0"
+pretty_assertions = "1"
+cargo_metadata = "0.23.1"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unused_must_use = "deny"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "warn"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+print_stdout = "warn"
+print_stderr = "warn"
+disallowed_methods = "deny"
+
+[profile.release]
+lto = "thin"

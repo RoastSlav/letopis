@@ -1,0 +1,9 @@
+---
+source: crates/letopis-engine/tests/receipt.rs
+expression: text
+---
++ task **Call Ivan** · Fri 11 Dec 10:00 · for Ivan
+~ updated **Teeth**
+✓ closed **Flossing**
+-# learned: Keep receipts in the car glovebox
+-# fixed word: kubernetis → Kubernetes

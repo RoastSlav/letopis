@@ -1,0 +1,14 @@
+# letopis-collect: copy to ~/.config/letopis/collect.toml and adjust (see README.md).
+hub = "https://letopis.example.com"
+token = "file:~/.config/letopis/collect.token"
+# ca_cert = "~/.config/letopis/letopis-ca.crt"   # only with a private certificate
+
+[firefox]
+enabled = true
+exclude_hosts = ["bank.example"]
+keep_query = false
+
+# The document folders are read only when this section is present.
+# [folders]
+# enabled = true
+# paths = ["~/Documents"]

@@ -1,0 +1,35 @@
+[package]
+name = "letopis-llm"
+description = "Letopis model providers, the role router, embeddings and speech-to-text."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+letopis-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+async-trait = { workspace = true }
+jiff = { workspace = true }
+reqwest = { workspace = true }
+# The `ring_provider` helper installs this as the process crypto provider: reqwest is
+# built with `rustls-no-provider` (R10), so every HTTP client needs one before it is
+# built.
+rustls = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+regex = { workspace = true }
+base64 = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+wiremock = { workspace = true }
+letopis-testkit = { workspace = true }
+# Capturing the record-failure error in tests.
+tracing-subscriber = { workspace = true }
+
+[lints]
+workspace = true

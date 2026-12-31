@@ -1,0 +1,46 @@
+[package]
+name = "letopis-web"
+description = "Letopis web UI: server-rendered pages for the owner, served by the hub."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+letopis-core = { workspace = true }
+letopis-engine = { workspace = true }
+axum = { workspace = true }
+maud = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+toml = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+async-trait = { workspace = true }
+jiff = { workspace = true }
+url = { workspace = true }
+argon2 = { workspace = true }
+hmac = { workspace = true }
+sha1 = { workspace = true }
+sha2 = { workspace = true }
+subtle = { workspace = true }
+zeroize = { workspace = true }
+getrandom = { workspace = true }
+hex = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+letopis-testkit = { workspace = true }
+tower = { workspace = true }
+http-body-util = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+# The browser test server: its tests run with `cargo test -p letopis-web`
+# (an example has `test = false` by default).
+[[example]]
+name = "browser_server"
+test = true
+
+[lints]
+workspace = true

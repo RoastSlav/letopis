@@ -1,0 +1,82 @@
+name = "finance"
+version = "0.1.0"
+description = "Read-only bank data through Enable Banking: accounts, balances, transactions and totals."
+protocol = 1
+command = ["letopis-finance"]
+sensitive = true
+secrets = ["enable_banking_key"]
+network = ["api.enablebanking.com"]
+
+[[jobs]]
+name = "sync"
+every_minutes = 360
+description = "Fetches balances and transactions per account within the day's budget."
+
+[[tools]]
+name = "accounts"
+description = "Every account: label, name, masked IBAN, currency, kind, status, last balance with its date and data as of."
+
+[[tools]]
+name = "balances"
+description = "The latest booked, available and other balance per account and currency, with dates."
+params = { account = "An account number or label (optional; default: all active accounts)" }
+
+[[tools]]
+name = "transactions"
+description = "Stored rows in a date range, newest first; superseded rows hidden, pending marked."
+params = { from = "Start date YYYY-MM-DD (optional; default: 30 days before to)", to = "End date YYYY-MM-DD (optional; default: today)", account = "An account number or label (optional; default: all active accounts)", text = "Case-insensitive substring of counterparty or description (optional)", min_amount = "Only rows whose absolute amount is at least this (optional)", max_amount = "Only rows whose absolute amount is at most this (optional)", limit = "Rows shown (optional; default 20, at most 50)" }
+
+[[tools]]
+name = "totals"
+description = "Money in, out and net per currency over booked rows of the accounts that count for spending."
+params = { from = "Start date YYYY-MM-DD (optional; default: 30 days before to)", to = "End date YYYY-MM-DD (optional; default: today)", account = "An account number or label (optional; default: all active accounts that count for spending)", by = "Group by counterparty, month (default) or none", top = "Groups shown for the counterparty grouping (optional; default 10, at most 20)" }
+
+[[commands]]
+name = "check"
+usage = "check"
+description = "Checks the Enable Banking application: environment, active, redirect URL."
+
+[[commands]]
+name = "banks"
+usage = "banks [country]"
+description = "Lists the banks of a country."
+
+[[commands]]
+name = "connect"
+usage = "connect <bank> [country]"
+description = "Starts the bank login and prints the address to open."
+
+[[commands]]
+name = "complete"
+usage = "complete <address>"
+description = "Finishes the bank login from the address the browser ended on."
+
+[[commands]]
+name = "sync"
+usage = "sync [account n]"
+description = "Fetches now within the day's budget; prints the counts per account or the reason it was skipped."
+
+[[commands]]
+name = "accounts"
+usage = "accounts"
+description = "Lists the accounts and connections, numbered."
+
+[[commands]]
+name = "label"
+usage = "label <n> [text...]"
+description = "Gives an account a label (no text clears it)."
+
+[[commands]]
+name = "include"
+usage = "include <n> spending|net-worth on|off"
+description = "Chooses whether an account counts for spending or net worth."
+
+[[commands]]
+name = "disconnect"
+usage = "disconnect <connection n>"
+description = "Ends a bank connection and archives its accounts (history is kept)."
+
+[[commands]]
+name = "delete"
+usage = "delete <n|all> [--yes]"
+description = "Deletes an account (or all) and everything stored for it; without --yes only shows what would go."

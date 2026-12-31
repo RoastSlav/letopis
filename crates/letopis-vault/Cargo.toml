@@ -1,0 +1,21 @@
+[package]
+name = "letopis-vault"
+description = "Letopis one-way Obsidian vault export."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+letopis-core = { workspace = true }
+async-trait = { workspace = true }
+jiff = { workspace = true }
+tokio = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+insta = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,5 @@
+name: letopis
+label: Letopis
+kind: exclusive
+version: 0.1.0
+description: Letopis long-term memory - profile, recall, every turn stored, notes mirrored, search and remember tools.

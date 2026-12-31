@@ -1,0 +1,12 @@
+{
+  "name": "letopis-browser",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Browser tests for the letopis web UI. Test-only: the shipped app stays free of npm.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

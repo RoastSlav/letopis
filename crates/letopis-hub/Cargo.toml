@@ -1,0 +1,50 @@
+[package]
+name = "letopis-hub"
+description = "Letopis hub runtime: wiring, the job worker and the scheduler."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+letopis-core = { workspace = true }
+letopis-config = { workspace = true }
+letopis-store = { workspace = true }
+letopis-llm = { workspace = true }
+letopis-fetch = { workspace = true }
+letopis-engine = { workspace = true }
+letopis-chat = { workspace = true }
+letopis-vault = { workspace = true }
+letopis-memory = { workspace = true }
+letopis-api = { workspace = true }
+letopis-web = { workspace = true }
+letopis-plugin-sdk = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+async-trait = { workspace = true }
+jiff = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+getrandom = { workspace = true }
+chacha20poly1305 = { workspace = true }
+secrecy = { workspace = true }
+zeroize = { workspace = true }
+hmac = { workspace = true }
+toml = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+letopis-testkit = { workspace = true }
+tempfile = { workspace = true }
+reqwest = { workspace = true }
+# The build test checks the crypto provider the hub installs: reqwest is built with
+# `rustls-no-provider`, so every HTTP client needs one before it is built. The hub
+# itself calls `letopis_llm::ring_provider` instead.
+rustls = { workspace = true }
+
+[lints]
+workspace = true

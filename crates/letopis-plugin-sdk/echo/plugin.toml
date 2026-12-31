@@ -1,0 +1,28 @@
+name = "echo"
+version = "0.1.0"
+description = "Test plugin: echoes tool arguments and captures once per job run."
+protocol = 1
+command = ["letopis-plugin-echo"]
+sensitive = false
+secrets = ["echo_token"]
+network = []
+
+[[jobs]]
+name = "capture"
+every_minutes = 15
+description = "Adds one capture."
+
+[[tools]]
+name = "say"
+description = "Echoes its arguments."
+params = { text = "What to echo" }
+
+[[tools]]
+name = "slow"
+description = "Answers after a delay."
+params = { ms = "How long to wait, in milliseconds" }
+
+[[commands]]
+name = "hello"
+usage = "hello [name]"
+description = "Greets."

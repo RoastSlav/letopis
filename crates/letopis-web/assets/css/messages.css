@@ -1,0 +1,127 @@
+/* The page headings wrap for the same reason as the message text.
+   */
+h1 {
+  overflow-wrap: anywhere;
+}
+/* The plain muted intro text under a heading: a page note, not a box
+   — a box is for something that happened or needs an action. */
+.intro {
+  color: var(--muted);
+}
+/* The one message component: a box for something that happened or
+   needs an action — soft background, one border in the status colour, the
+   icon in the status colour, the text in --text, no bar on one side. The
+   role and the hidden word come from the kind in `src/message.rs`. The grid
+   keeps a long text beside its icon: icon column 1, text
+   column 2, action column 3, all on one baseline; below 640 px the action
+   stands under the text, start-aligned, on its own row. */
+.msg {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  column-gap: var(--s2);
+  row-gap: var(--s2);
+  position: relative;
+  padding: var(--s2) var(--s3);
+  border: 1px solid;
+  border-radius: var(--r1);
+  margin: var(--s3) 0;
+  overflow-wrap: anywhere;
+}
+.msg-text {
+  min-width: 0;
+}
+/* The icon stands with its bottom on the text's baseline,
+   a quarter em down, so the row reads as one line at any width. */
+.msg svg {
+  position: relative;
+  top: 0.25em;
+}
+/* The hidden kind word: visually hidden, still there for screen readers.
+   Absolute, so it takes no grid cell; `.msg` is its positioned ancestor. */
+.msg-word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.msg-action {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  flex-wrap: wrap;
+}
+.msg-action form {
+  margin: 0;
+}
+/* The buttons inside a message keep no top margin of their own: the row's gap spaces them. */
+.msg-action .inbox-buttons {
+  margin-top: 0;
+}
+/* A TOML error inside a message (the plugins page's problem text):
+   several lines with a caret — the monospace pre keeps its newlines and wraps
+   so the carets stay put and nothing overflows on a narrow screen. */
+.msg pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.msg-ok {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+}
+.msg-ok svg {
+  color: var(--ok);
+}
+.msg-error {
+  background: var(--bad-soft);
+  border-color: var(--bad);
+}
+.msg-error svg {
+  color: var(--bad);
+}
+.msg-warn {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+}
+.msg-warn svg {
+  color: var(--warn);
+}
+.msg-note {
+  background: var(--surface);
+  border-color: var(--line);
+}
+.msg-note svg {
+  color: var(--muted);
+}
+@media (max-width: 40rem) {
+  .msg-action {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+  }
+}
+/* The message's arrival: the flash above the heading fades and rises
+   4 px in --dur-in with ease-out; the transform moves nothing below it — its
+   space is there from the start of the page. Only the flash carries the
+   class: chat rows never move, and the sheet's one
+   reduced-motion block stands the animation still there. */
+@keyframes msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.msg.msg-in {
+  animation: msg-in var(--dur-in) var(--ease-out);
+}

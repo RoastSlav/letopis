@@ -1,0 +1,555 @@
+/* The frame: one markup for every width, placed by CSS. The skip link
+   is the keyboard's first stop, visible on focus only; `header.top` spans the
+   full width as the first row — the brand mark and the word "Letopis" linking
+   home at the left, the sensitive switch at the right end; `nav.side` carries
+   the links below it, a wrapping row here and a sticky 13rem column from 60rem
+   up; `main#content` holds the page. */
+a.skip {
+  position: absolute;
+  left: var(--s4);
+  top: 0;
+  z-index: 20;
+  padding: var(--s1) var(--s3);
+  border-radius: 0 0 var(--r1) var(--r1);
+  background: var(--accent);
+  color: var(--on-accent);
+  text-decoration: none;
+  transform: translateY(-120%);
+}
+a.skip:focus {
+  transform: none;
+}
+/* The header: the brand at the left, the switch at the right end. The
+   row wraps when the brand and the switch do not fit one row:
+   the switch — `margin-left: auto` — stands at the right of the second row. */
+header.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  padding-bottom: var(--s3);
+  margin-bottom: var(--s4);
+  border-bottom: 1px solid var(--line);
+}
+header.top .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+header.top .nav-session {
+  margin-left: auto;
+}
+/* The switch's icon stands beside its words, and the words wrap inside
+   the button when they do not fit — never cut: at doubled text
+   the state's word stands under "Sensitive". */
+header.top .nav-sensitive {
+  gap: var(--s2);
+}
+/* The eye keeps its 20 px when the button gets narrow: as a flex
+   item it would shrink to the words' share. */
+header.top .nav-sensitive svg {
+  flex: none;
+}
+/* The side menu below 60rem: the same list as a wrapping row, as
+   today — the two groups and Log out in one wrapping row. */
+nav.side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--s1) var(--s4);
+  margin-bottom: var(--s4);
+}
+nav.side .nav-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1);
+}
+nav.side a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  padding: var(--s1) var(--s2);
+  border-radius: var(--r1);
+  color: var(--text);
+  text-decoration: none;
+}
+nav.side a svg {
+  flex: 0 0 auto;
+}
+/* The inbox count: a badge — the accent fill with
+   the on-accent word, a small tabular number — after the word "Inbox", and
+   the hidden "waiting" word for screen readers, the same hidden pattern as
+   `.msg-word` in messages.css, absolute inside the badge. Nothing at zero;
+   "99+" above 99, from the markup. The contrast of --on-accent on --accent
+   is tested with the tokens. */
+nav.side .nav-count {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  line-height: 1.25rem;
+  min-width: 1.25rem;
+  padding: 0 var(--s1);
+  border-radius: 0.625rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  position: relative;
+}
+nav.side .nav-count-word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+/* The current page: accent-soft background, text and icon in accent,
+   weight 600 — the area's door alike, so "Settings" stands out on every page
+   of the area. */
+nav.side a[aria-current="page"],
+nav.side a[aria-current="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+/* The settings area's nav: the nine subpages stand indented under
+   Settings as their own nav — a wrapping row here, a column from 60rem up;
+   calm text links, the current one takes the current page's look. */
+nav.side .nav-area {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--s1) var(--s4);
+  margin: var(--s1) 0 var(--s2);
+  padding-left: var(--s4);
+}
+nav.side .nav-area a {
+  padding: var(--s1) 0;
+  color: var(--muted);
+}
+nav.side .nav-area a[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+/* The switch when shown: the warn-soft background with
+   warn border and plain text, so an open state is hard to miss. */
+.btn.nav-sensitive.is-on {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+  color: var(--text);
+}
+/* The logout button's icon stands beside its words at every width: the gap is not the wide menu's alone. */
+nav.side .nav-logout button {
+  gap: var(--s1);
+}
+/* The "Settings / Trust" line: a settings-area page other than the
+   settings page itself says where it stands above its heading; hidden from
+   60rem up, where the area's nav under Settings carries the same place. */
+.where {
+  margin: 0 0 var(--s2);
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+/* The phone frame: the top bar sticky at 3rem, the bottom bar fixed
+   at 3.5rem plus the safe area, the More sheet a popover sliding up from the
+   bottom over a --scrim backdrop. Every :popover-open and ::backdrop rule
+   stands here, below 60rem. */
+@media (max-width: 59.99rem) {
+  /* The bars cover nothing: the scroll padding keeps the skip link's target
+     and a focused field clear of them, the top safe area counted with them.
+     the top bar counted twice — the header wraps to two rows
+     when the brand and the switch do not fit one, which at
+     doubled text on a phone it does, and the padding counts --bar-top once. */
+  html {
+    scroll-padding-top: calc(2 * var(--bar-top) + env(safe-area-inset-top) + var(--s2));
+    scroll-padding-bottom: calc(var(--bar-bottom) + env(safe-area-inset-bottom) + var(--s5));
+  }
+  /* A signed-in body starts at the top bar: no strip of empty
+     page above it; the anonymous pages keep their padding. */
+  body:where(:has(> nav.side)) {
+    padding-top: 0;
+    padding-bottom: calc(var(--bar-bottom) + env(safe-area-inset-bottom) + var(--s5));
+  }
+  header.top {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    min-height: var(--bar-top);
+    align-items: center;
+    margin-inline: calc(var(--s4) * -1);
+    margin-bottom: var(--s4);
+    padding: 0 var(--s4);
+    padding-top: env(safe-area-inset-top);
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  /* The bottom bar: a nowrap row stretched to its full
+     height, so the current page's background and the tap area reach the bar's
+     edge — without the safe area. */
+  nav.side {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 5;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    min-height: calc(var(--bar-bottom) + env(safe-area-inset-bottom));
+    margin: 0;
+    padding: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+  }
+  nav.side > .nav-group {
+    flex: 1 1 auto;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0;
+  }
+  /* The bar's five places: the four links and More, each a fifth of the
+     width, the icon above a --t-xs word, at least 44 px high. */
+  nav.side > .nav-group > a,
+  nav.side > .nav-group > button {
+    flex: 1 1 20%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s1);
+    min-height: 2.75rem;
+    padding: var(--s1) 0;
+    font-size: var(--t-xs);
+    position: relative;
+  }
+  /* The bar's icons keep 20 px at the normal text and grow with it:
+     the shared rule's 1.25em of the bar's --t-xs word shrank them to
+     16 px, so the places give them their own size here — 1.25rem, which is
+     still 20 px at the normal text and grows with the text. */
+  nav.side > .nav-group > a svg,
+  nav.side > .nav-group > button svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  /* The inbox count on the phone (moved
+     again in ): the one badge element, at the inbox icon's upper
+     right corner. Its left edge stands 0.3125rem right of the link's middle,
+     past the icon's middle, and nothing pulls it back — the old clamp by the
+     badge's smallest width dragged it over the icon once the text doubled.
+     The badge keeps its own small size at every text size — 12 px, the rest in
+     em of it — so a wide "99+" stays inside its own link and off the
+     neighbour's word; a rem size would double with the text and leave it. */
+  nav.side .nav-count {
+    position: absolute;
+    top: var(--s1);
+    left: calc(50% + 0.3125rem);
+    font-size: 12px;
+    line-height: 1.5em;
+    min-width: 1.5em;
+    padding: 0 0.2em;
+    border-radius: 0.75em;
+  }
+  /* The More button: plain text at rest — the quiet
+     component would paint it in accent on every page — and the current-page
+     look when the page stands in the sheet, under the pointer and while
+     pressed; each outranks the component's own hover and active by weight, so
+     the look never sinks. Its icon shares the frame's size and stroke, and
+     takes this colour with it. */
+  nav.side .nav-more {
+    color: var(--text);
+  }
+  nav.side .nav-more.is-current {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  nav.side .nav-more.is-current:hover:where(:not(:disabled)),
+  nav.side .nav-more.is-current:active:where(:not(:disabled)) {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  /* The More sheet: the popover from the bottom, a list of links, not a
+     dialog — --s1 padding inside the scrolling box so a focus ring is never
+     cut. The closed sheet keeps the browser's display: none:
+     its links leave the tab order; the column and the gap stand here, harmless
+     while it is display: none, so the rows never jump while it slides out
+     — only display: flex stays on :popover-open. The slide in
+     runs --dur-in with ease-out, the out --dur-fast; the display and overlay
+     wait for the slide with allow-discrete, so the slide out is still seen. */
+  nav.side .nav-sheet {
+    position: fixed;
+    inset: auto 0 0 0;
+    width: 100%;
+    margin: 0;
+    flex-direction: column;
+    gap: var(--s1);
+    max-height: 80dvh;
+    overflow: auto;
+    padding: var(--s1);
+    padding-bottom: calc(var(--s1) + env(safe-area-inset-bottom));
+    background: var(--surface);
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: var(--r2) var(--r2) 0 0;
+    color: var(--text);
+    translate: 0 100%;
+    transition:
+      translate var(--dur-fast) ease-in,
+      display var(--dur-fast) allow-discrete,
+      overlay var(--dur-fast) allow-discrete;
+  }
+  nav.side .nav-sheet::backdrop {
+    background: var(--scrim);
+  }
+  nav.side .nav-sheet:popover-open {
+    display: flex;
+    translate: 0 0;
+    transition:
+      translate var(--dur-in) var(--ease-out),
+      display var(--dur-in) allow-discrete,
+      overlay var(--dur-in) allow-discrete;
+  }
+  @starting-style {
+    nav.side .nav-sheet[popover] {
+      translate: 0 100%;
+    }
+  }
+  nav.side .nav-sheet a {
+    width: 100%;
+    min-height: 2.75rem;
+  }
+  nav.side .nav-sheet .nav-group {
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+  }
+  /* The area's links keep room for their words below 60rem,
+     standing indented under Settings. */
+  nav.side .nav-area a {
+    padding: 0 var(--s2);
+  }
+  /* The area nav's bottom margin made the gap before Log out bigger than the
+     other rows: the rows stand one --s1 apart. */
+  nav.side .nav-sheet .nav-area {
+    margin-bottom: 0;
+  }
+  /* Log out joins the list: the form takes the full width,
+     the button the links' padding and no border, so its icon shares the one
+     left edge and the rows share one height and one distance. */
+  nav.side .nav-sheet .nav-logout {
+    width: 100%;
+  }
+  nav.side .nav-sheet .nav-logout button {
+    width: 100%;
+    justify-content: flex-start;
+    min-height: 2.75rem;
+    padding: var(--s1) var(--s2);
+    border: 0;
+  }
+}
+/* Landscape: the bottom bar 2.75rem with the word
+   beside the icon — below 60rem only, so a wide, low window keeps the menu's
+   look. The sides keep the safe area's insets for the top bar, the bottom bar
+   and the page. The token override stays in tokens.css. */
+@media (max-width: 59.99rem) and (max-height: 30rem) {
+  body:where(:has(> nav.side)),
+  header.top,
+  nav.side {
+    padding-inline: max(var(--s4), env(safe-area-inset-left)) max(var(--s4), env(safe-area-inset-right));
+  }
+  /* The top bar takes back the insets the body pads, so its
+     surface reaches the screen's edge; the sheet's rows keep them too. */
+  header.top {
+    margin-inline: calc(-1 * max(var(--s4), env(safe-area-inset-left))) calc(-1 * max(var(--s4), env(safe-area-inset-right)));
+  }
+  nav.side .nav-sheet {
+    padding-inline: max(var(--s1), env(safe-area-inset-left)) max(var(--s1), env(safe-area-inset-right));
+  }
+  nav.side {
+    min-height: calc(var(--bar-bottom) + env(safe-area-inset-bottom));
+  }
+  nav.side > .nav-group > a,
+  nav.side > .nav-group > button {
+    flex-direction: row;
+    gap: var(--s2);
+    padding: 0;
+  }
+  /* The badge in landscape: a normal inline badge after the
+     word "Inbox" in the row, not on the icon. */
+  nav.side .nav-count {
+    position: relative;
+    top: auto;
+    left: auto;
+  }
+}
+/* From 60rem up: the menu a 13rem column at the left, sticky and
+   scrolling by itself when the window is low; the content at most 60rem wide
+   beside it; the whole frame centred as one 77rem column. The grid stands only
+   on a signed-in page — `body:where(:has(> nav.side))` adds no weight — so the
+   anonymous pages keep the centred 60rem column. */
+@media (min-width: 60rem) {
+  body:where(:has(> nav.side)) {
+    max-width: 77rem;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    column-gap: var(--s6);
+  }
+  header.top {
+    grid-column: 1 / -1;
+  }
+  nav.side {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: var(--s4);
+    padding: var(--s1);
+    align-self: start;
+    position: sticky;
+    top: var(--s4);
+    max-height: calc(100dvh - var(--s8));
+    overflow-y: auto;
+  }
+  /* The inbox count stands at the right end of its row from 60rem up:
+the links stretch to the menu's width, the badge takes
+     the row's end. */
+  nav.side .nav-count {
+    margin-left: auto;
+  }
+  /* The second group and Log out stand --s4 below what came before, each with
+     a --line rule above it and --s2 below the rule, so the line never touches
+     what follows. From the sheet's
+      inner group carries the rule: it stands in the sheet, not beside the
+      first group, so the sibling path is gone. */
+  nav.side .nav-sheet .nav-group,
+  nav.side .nav-logout {
+    border-top: 1px solid var(--line);
+    padding-top: var(--s2);
+    margin-top: var(--s4);
+  }
+  nav.side .nav-group {
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+  }
+  nav.side .nav-area {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: var(--s1);
+    padding-left: var(--s5);
+  }
+  nav.side .nav-area a {
+    padding: var(--s1) var(--s2);
+  }
+  /* Log out stands exactly in line with the links: the links' padding, their
+     height, the full width of the menu — and no border, which made the button
+     2 px taller than the links and pushed it 1 px right. */
+  nav.side .nav-logout {
+    width: 100%;
+  }
+  nav.side .nav-logout button {
+    width: 100%;
+    justify-content: flex-start;
+    padding: var(--s1) var(--s2);
+    border: 0;
+  }
+  main {
+    width: 100%;
+    max-width: 60rem;
+    min-width: 0;
+    margin: 0;
+  }
+  /* The phone frame is gone from 60rem up: More hides, the sheet stands
+     in place as the rest of the column — the browser's own popover style reset
+     — and the "Settings / Trust" line hides, the area's nav carrying the place. */
+  nav.side .nav-more {
+    display: none;
+  }
+  nav.side .nav-sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: static;
+    inset: auto;
+    width: auto;
+    height: auto;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    color: inherit;
+  }
+  .where {
+    display: none;
+  }
+}
+/* The anonymous pages: the word "Letopis" alone where the menu would
+   be — no link into the site for a stranger. */
+p.brand {
+  margin: 0 0 var(--s4);
+  font-weight: 600;
+  color: var(--muted);
+}
+/* The kind filter row (browser check): a flex row with a gap so the
+   links render apart, never glued together; the active kind is <strong>. */
+nav.filters {
+  display: flex;
+  gap: var(--s3);
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+main {
+  min-height: 60vh;
+}
+/* Printing: the bars and the side menu never reach the paper.
+   the 60rem grid would squeeze the page into the menu's column on wide
+   paper — the signed-in body goes back to one block, without its padding.
+   black on white, no buttons, link addresses not printed. The
+   paper declares itself light — the dark palette stands only under `screen and`
+   in tokens.css — and the muted text prints black with it. */
+@media print {
+  :root {
+    color-scheme: light;
+    --muted: CanvasText;
+  }
+  header.top,
+  nav.side {
+    display: none;
+  }
+  body:where(:has(> nav.side)) {
+    display: block;
+    padding: 0;
+  }
+  body {
+    color: CanvasText;
+  }
+  a {
+    color: inherit;
+  }
+  button,
+  .btn {
+    display: none;
+  }
+  a[href]::after {
+    content: none;
+  }
+}
+/* Reduced motion: the sheet only appears — no slide in, no slide out.
+   The blanket rule in controls.css stands every other movement still. */
+@media (prefers-reduced-motion: reduce) {
+  nav.side .nav-sheet {
+    transition: none;
+  }
+}

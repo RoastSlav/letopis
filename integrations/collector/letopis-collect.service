@@ -1,0 +1,6 @@
+[Unit]
+Description=Letopis collector: reads desktop sources and uploads them to the hub
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/letopis-collect run

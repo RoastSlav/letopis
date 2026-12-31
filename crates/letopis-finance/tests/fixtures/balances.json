@@ -1,0 +1,1 @@
+{"balances":[{"name":"Booked","balance_amount":{"amount":"1234.56","currency":"BGN"},"balance_type":"CLBD","reference_date":"2026-12-19","last_change_date_time":"2026-12-19T08:00:00Z"},{"name":"Overdrawn","balance_amount":{"amount":"-20.05","currency":"BGN"},"balance_type":"ITAV"}]}
